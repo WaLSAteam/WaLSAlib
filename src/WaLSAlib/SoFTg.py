@@ -1,8 +1,7 @@
 """Granule segmentation and optional UNet++ workflows from mib-unitn/SoFTg.
 
 Classical segmentation works with the base installation. Model, prediction,
-and training workflows require pip install 'WaLSAlib[softg]'. Trained weights
-are supplied by the user; no data or checkpoints are downloaded automatically.
+and training workflows require pip install 'WaLSAlib[softg]'. Training and inference use user-supplied data and checkpoints.
 """
 from importlib import import_module
 

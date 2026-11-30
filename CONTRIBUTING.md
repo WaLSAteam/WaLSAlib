@@ -1,9 +1,35 @@
 # Contributing
 
-Discuss new methods/modules in a GitHub issue before submitting. Include documentation, dependency and license information, citation, and meaningful numerical/interface tests. Native LineFit changes are outside this packaging/integration revision.
+Discuss new methods or modules in a GitHub issue before submitting a pull request. Include documentation, dependencies, license information, citation details, and numerical and interface tests appropriate to the method.
 
-Use Python 3.10+, create a virtual environment, and install `python -m pip install -e '.[test,build]'`. Add `[softg]` for ML validation. Run `python tools/sync_upstreams.py --check`, `python -m pytest tests/release`, `python -m build`, `python -m twine check --strict dist/*`, and `python tools/check_dist.py dist`.
+## Development environment
 
-Never edit generated _vendor files directly. See docs/upstream.md for updates and docs/release.md for publishing. New public packages/modules require changes to both the package and module release allowlists. Keep private research, observational data, checkpoints, convex-hull work, and new hybrid runs out of release commits. Stage explicit paths, inspect `git diff --cached --stat` and `git diff --cached`, and preserve the original Frontiers proof-of-principle examples.
+Use Python 3.10 or newer and a virtual environment:
 
-Keep API and scientific behavior changes documented. Follow .github/CODE_OF_CONDUCT.md and report security concerns as described in .github/SECURITY.md.
+```bash
+pip install -e '.[test,build]'
+```
+
+Install the `softg` extra for ML development and validation.
+
+## Validation
+
+```bash
+python tools/sync_upstreams.py --check
+python -m pytest tests/release
+python -m build
+python -m twine check --strict dist/*
+python tools/check_dist.py dist
+```
+
+Document API changes, scientific assumptions, and compatibility requirements. Include reproducible examples or reference results for numerical changes.
+
+## Package structure
+
+Public packages and modules are listed in `pyproject.toml`, `build_support.py`, and `MANIFEST.in`. Update these lists when adding a module. Distribution checks enforce the declared package contents.
+
+Sources under `src/WaLSAlib/_vendor` are generated from the pinned snapshots in `vendor/`. Use `tools/sync_upstreams.py` to regenerate them. See [upstream components](docs/upstream.md) for the update procedure and [publishing](docs/release.md) for release instructions.
+
+Keep machine-specific configuration, datasets, model checkpoints, and generated outputs outside version control. Review staged changes before committing.
+
+Follow [.github/CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md) and report security concerns as described in [.github/SECURITY.md](.github/SECURITY.md).

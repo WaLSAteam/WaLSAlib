@@ -45,7 +45,7 @@ Documentation = "https://github.com/WaLSAteam/WaLSAlib#readme"
 package-dir = {"" = ".", "WaLSAlib" = "src/WaLSAlib"}
 py-modules = []
 include-package-data = false
-# Explicit release list: local experimental packages must never be discovered.
+# Public distribution packages.
 packages = ["WaLSAlib", "WaLSAlib.linefit", "WaLSAlib._vendor", "WaLSAlib._vendor.soft", "WaLSAlib._vendor.softg"]
 
 [tool.setuptools.exclude-package-data]

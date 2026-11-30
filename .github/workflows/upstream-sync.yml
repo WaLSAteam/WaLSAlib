@@ -87,9 +87,9 @@ jobs:
           cat > /tmp/upstream-pr.md <<'BODY'
           Refresh the pinned SoFT/SoFTg source snapshots and regenerate namespace import adapters.
 
-          Candidate validation passed snapshot hashes, deterministic adapters, distribution metadata/content audits, installed imports, synthetic tracking/segmentation parity, and the ML forward/backward/CLI checks. See the Propose upstream updates workflow run for logs.
+          Source hashes, runtime adapters, distribution contents, numerical parity, and ML interfaces are checked by the upstream update workflow.
 
-          Review upstream commit IDs, source/dependency/license changes, and scientific behavior on reference observations before merging. No automatic merge or PyPI publication is performed. See docs/upstream.md.
+          Review source versions, dependency and license changes, and numerical results before merging. See docs/upstream.md for the validation procedure.
           BODY
           number=$(gh pr list --head "$branch" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number // empty')
           if test -n "$number"; then

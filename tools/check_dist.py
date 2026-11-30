@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Audit wheel and sdist contents, licenses, and PyPI metadata before upload."""
 from email.parser import BytesParser
+import json
 from pathlib import Path, PurePosixPath
 import sys
 import tarfile
@@ -14,7 +15,7 @@ EXPECTED_MODULES = {
     package.replace(".", "/") + "/" + module + ".py"
     for package, modules in ReleaseBuildPy._native.items() for module in modules
 }
-FORBIDDEN = ("convex", "hybrid", "research", "__pycache__", "examples/", ".ds_store")
+FORBIDDEN = ("__pycache__", "examples/", ".ds_store")
 
 
 def check_names(names):
@@ -24,6 +25,37 @@ def check_names(names):
         path = PurePosixPath(name)
         if path.is_absolute() or ".." in path.parts:
             raise ValueError(f"Unsafe archive path: {name}")
+
+
+def sdist_files():
+    files = {
+        "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE", "MANIFEST.in", "PKG-INFO",
+        "README.md", "THIRD_PARTY_NOTICES.md", "build_support.py", "pyproject.toml",
+        "setup.cfg", "docs/release.md", "docs/upstream.md",
+        "tests/release/test_public_api.py", "tools/check_dist.py",
+        "tools/sync_upstreams.py", "vendor/upstream-lock.json",
+    }
+    files.update("src/" + name for name in EXPECTED_MODULES)
+    lock = json.loads((ROOT / "vendor/upstream-lock.json").read_text())
+    for component, config in lock["components"].items():
+        files.update(f"vendor/{component}/{name}" for name in config["files"])
+    return files
+
+
+def check_sdist_files(names):
+    metadata_files = {
+        "PKG-INFO", "SOURCES.txt", "dependency_links.txt", "requires.txt", "top_level.txt",
+    }
+    allowed = sdist_files()
+    for name in names:
+        path = PurePosixPath(name)
+        package_metadata = (
+            len(path.parts) == 2
+            and path.parts[0].lower() == "walsalib.egg-info"
+            and path.parts[1] in metadata_files
+        )
+        if name not in allowed and not package_metadata:
+            raise ValueError(f"File absent from the source distribution manifest: {name}")
 
 
 def check_metadata(content):
@@ -55,6 +87,7 @@ def audit(directory):
         assert all(m.isfile() or m.isdir() for m in members), "No archive links permitted"
         names = [m.name.partition("/")[2] for m in members if m.isfile()]
         check_names(names)
+        check_sdist_files(names)
         assert {n.removeprefix("src/") for n in names if n.startswith("src/WaLSAlib/") and n.endswith(".py")} == EXPECTED_MODULES
         assert {"build_support.py", "tools/sync_upstreams.py", "vendor/upstream-lock.json", "THIRD_PARTY_NOTICES.md", "vendor/SoFT/LICENSE", "vendor/SoFTg/LICENSE"} <= set(names)
         pkg_info = next(m for m in members if m.name.count("/") == 1 and m.name.endswith("/PKG-INFO"))

@@ -72,8 +72,7 @@ def granulation_image():
 def test_softg_segmentation_and_original_parity():
     from WaLSAlib import SoFT, SoFTg
     source = (ROOT / "vendor/SoFTg/granule_detection_lib.py").read_text()
-    # Bind the original module's only global-package import to the reviewed SoFT
-    # core. No numerical code is changed in this independent reference load.
+    # Bind the reference module to the packaged SoFT core for the parity check.
     source = source.replace("import soft.soft as st\n", "")
     upstream = types.ModuleType("original_softg_segmentation")
     upstream.st = SoFT.core

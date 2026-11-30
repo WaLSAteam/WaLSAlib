@@ -1,7 +1,7 @@
 """Auxiliary routines for spectroscopy and solar feature tracking.
 
-LineFit and linefit refer to the same unchanged fitting function. Tracking
-namespaces load on demand; importing WaLSAlib never imports the ML stack.
+LineFit and linefit are aliases for the spectral fitting function.
+Tracking namespaces and optional dependencies load on demand.
 """
 from importlib import import_module
 from importlib.metadata import PackageNotFoundError, version

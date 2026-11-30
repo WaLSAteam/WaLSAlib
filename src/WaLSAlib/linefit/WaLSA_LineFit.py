@@ -11,7 +11,7 @@ robust extraction of:
 
 The implementation is tailored to dense spectral windows (tens to hundreds of lines)
 where profiles can evolve rapidly and become asymmetric, blended, or intermittently
-multi-lobed (split/self-reversal). The core design goals are:
+multi-lobed (split/self-reversal). The fitting procedure combines:
 
   1) Stable coarse seeding near expected rest wavelengths (optionally close-pair safe)
   2) Conservative per-line adaptive windowing (small-by-default, expand only if justified)
@@ -19,16 +19,15 @@ multi-lobed (split/self-reversal). The core design goals are:
   4) Special handling for declared reversal candidates using an inverted-space
      split-core detector, with a “weak-but-real” acceptance path for shallow reversals.
 
-IMPORTANT: 
------------------------------------------
+Numerical settings
+------------------
 The numerical behaviour of the fitter depends on:
   - per-line window sizes and min/max bounds
   - reversal detector thresholds
   - smoothing window and normalisation
   - choice of model family (voigt vs asymmetric_voigt)
 
-Debug prints (e.g. REVDBG/USED_HALFWIN) exist for development and
-are not required for scientific use; they can be silenced with `silent=True`.
+Set `silent=True` to suppress diagnostic output such as REVDBG and USED_HALFWIN.
 
 Data conventions
 ----------------
@@ -410,7 +409,7 @@ def _is_reversal_present(
     metrics_out=None,
 
     # ------------------------------------------------------------------
-    # NEW: weak-but-real reversal acceptance path
+    # Weak-but-real reversal acceptance path
     # ------------------------------------------------------------------
     weak_valley_depth_rel=0.05,
     weak_peak_min_rel=0.14,
@@ -420,7 +419,7 @@ def _is_reversal_present(
     """
     Detect split-core / self-reversal morphology in inverted absorption-core space.
 
-    We work in inv-space (peaks correspond to absorption lobes) and search for a
+    The detector uses inv-space (peaks correspond to absorption lobes) and searches for a
     *pair of nearby lobes* around idx_anchor separated by a valley (central brightening
     in intensity space). The key metric is:
         depth_metric = (0.5*(hL+hR) - v) / (0.5*(hL+hR))
@@ -919,7 +918,6 @@ def WaLSA_LineFit(
       the fitting interval.
 
     """
-    # ----------------------------- (NO CODE CHANGES BELOW THIS LINE) -----------------------------
 
     spectra = np.asarray(spectra)
     if spectra.ndim == 1:
@@ -949,7 +947,7 @@ def WaLSA_LineFit(
     if element.size != n_lines:
         raise ValueError("element must have same length as refwavelength")
 
-    # --- DEBUG controls (edit) ---
+    # Debug output controls
     DEBUG_LINES = {5}
     DEBUG_ITERS = {0}
     DEBUG_PIXELS = None

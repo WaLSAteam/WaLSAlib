@@ -74,12 +74,12 @@ In addition, this folder includes a **proof-of-principle (PoP) hybrid accelerati
 
 ---
 
-### Figures and reuse note
+### Figure reuse
 
-The PDFs in `Figures/` are generated outputs associated with an active manuscript workflow. Please do not redistribute or reuse them outside the WaLSA collaboration without checking with the LineFit author team first. Once the paper is published, we will add the final citation here and update any reuse guidance accordingly.
+Figure PDFs accompany [Jafarzadeh et al. (2026)](https://www.frontiersin.org/journals/astronomy-and-space-sciences/articles/10.3389/fspas.2026.1843842/full). Contact the LineFit author team before redistributing or reusing these PDFs outside the WaLSA collaboration.
 
 ---
 
 ### License
 
-Code in this repository is released under the license stated in the repository-level `LICENSE` file. If you reuse or adapt any material from this folder, please follow that license and cite the accompanying paper once available.
+Notebook code is distributed under Apache-2.0; see the repository-level `LICENSE` file. Follow the figure and data reuse notices in the notebooks and cite the accompanying article when using these examples.

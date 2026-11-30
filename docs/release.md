@@ -1,38 +1,41 @@
 # Publishing WaLSAlib
 
-The prepared version is **1.1.0**, following the repository's existing v1.0.0 tag (the old pyproject incorrectly said 0.1.0). This work does not upload to PyPI or create a release tag.
+Releases use the version in `pyproject.toml` and a matching Git tag named `v<version>`. The `publish.yml` workflow supports TestPyPI and PyPI through GitHub Trusted Publishing.
 
-## One-time account setup
+## Account and repository configuration
 
-1. Confirm ownership/availability of `WaLSAlib` on PyPI and TestPyPI. They use separate accounts. Configure a pending publisher if the project does not exist.
-2. Register a GitHub Trusted Publisher on each index: owner `WaLSAteam`, repository `WaLSAlib`, workflow filename `publish.yml`, environment `pypi` or `testpypi` respectively. No long-lived API token is needed.
-3. Create the matching GitHub environments. Add required reviewers for `pypi`, and restrict deployment refs to reviewed release tags. Protect main and require the release CI checks.
-4. Enable Actions PR creation for upstream sync. Merge the reviewed preparation branch before enabling the schedule.
+1. Configure separate PyPI and TestPyPI accounts with verified email addresses and two-factor authentication.
+2. Register a GitHub Trusted Publisher on each index: owner `WaLSAteam`, repository `WaLSAlib`, workflow filename `publish.yml`, and environment `pypi` or `testpypi`. Use a pending publisher for a project that does not yet exist.
+3. Create the matching GitHub environments with required reviewers. Select allowed release tags under deployment branches and tags. If a single maintainer starts and approves releases, leave prevent-self-review disabled.
+4. Disable administrator bypass of environment protection rules. Configure branch and tag protection for the project's release policy.
+
+Trusted Publishing uses short-lived credentials; API token secrets are not required.
 
 References: [PyPA publishing guide](https://packaging.python.org/en/latest/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows/) and [PyPI Trusted Publishers](https://docs.pypi.org/trusted-publishers/adding-a-publisher/).
 
-## Validate locally
+## Build and validate
 
 ```bash
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install '.[build,test,softg]'
+pip install '.[build,test,softg]'
 python tools/sync_upstreams.py --check
 python -m build
 python -m twine check --strict dist/*
 python tools/check_dist.py dist
-python -m pip install --force-reinstall --no-deps dist/*.whl
+pip install --force-reinstall --no-deps dist/*.whl
 python -m pytest tests/release
 ```
 
-The CI workflow additionally rebuilds the wheel from the sdist, installs it, and tests that installation. CI tests base installs on Python 3.10/3.12/3.13 and ML integration on 3.12. Linux is the automated target; local verification records any additional platform tested. GPU acceleration and desktop labeling require separate platform checks.
+CI validates base installations on Python 3.10, 3.12, and 3.13 and ML integration on Python 3.12. It builds and installs the wheel, rebuilds a wheel from the source distribution, and runs the release suite. GPU and desktop workflows require validation on their target platforms.
 
-## Release
+## Release procedure
 
-1. Review licensing/provenance and scientific validation. Ensure the README, version, and changelog describe the release.
-2. Merge to main. Create and push `v1.1.0` only when ready; the workflow checks that the tag equals pyproject.toml's version.
-3. Manually run `publish.yml` on that tag with target `testpypi`. Inspect artifacts and validate an install in a fresh environment (TestPyPI dependencies may need PyPI as a separate dependency source).
-4. Run the same workflow on the same tag with target `pypi`. The build/test job must succeed, then the `pypi` environment reviewer approves upload. Both sdist and wheel publish together.
-5. Confirm `python -m pip install WaLSAlib==1.1.0` and all three public imports from an empty directory. Add GitHub release notes and confirm archive/citation metadata.
+1. Review the public API, numerical validation, dependencies, citations, licenses, and changelog. Set the package version in `pyproject.toml`.
+2. Merge the approved release changes to `main` and create a matching `v<version>` tag at that commit.
+3. Open GitHub Actions and manually run **Publish reviewed release** on the version tag, selecting `testpypi`.
+4. Approve the TestPyPI environment job. Inspect the uploaded metadata and distributions, then validate installation in a fresh environment. Install runtime dependencies separately from PyPI; install the TestPyPI wheel with `--no-deps --only-binary=:all:`.
+5. Run the workflow on the same tag with target `pypi`. After validation succeeds, approve the production environment job.
+6. Verify installation of the exact published version and the public imports from an empty directory. Create the GitHub release notes and check archive and citation metadata.
 
-Publishing is manual (`workflow_dispatch`) and accepts only version tags. A branch push or upstream PR cannot publish. PyPI versions are immutable: correct a failed/revised release with a new version/tag rather than replacing published files.
+The workflow accepts version tags matching `pyproject.toml`. It builds and validates artifacts before uploading the wheel and source distribution together. Published versions are immutable; use a new version and tag for a subsequent release.

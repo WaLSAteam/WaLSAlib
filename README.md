@@ -6,7 +6,7 @@
 
 # WaLSAlib &ndash; WaLSA Library of Auxiliary Routines
 <p align="left">
-    <a href="#"><img src="https://img.shields.io/pypi/v/WaLSAlib"></a>
+    <a href="#"><img src="https://img.shields.io/badge/WaLSAlib-v1.1.0-0066cc"></a> 
     <a href="https://walsa.team" target="_blank"><img src="https://img.shields.io/badge/powered%20by-WaLSA%20Team-000d1a"></a>
     <a href="#"><img src="https://img.shields.io/badge/license-Apache%202.0%20%2B%20GPLv3-green"></a>
     <a href="https://doi.org/10.5281/zenodo.23043078"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23043078-blue.svg" alt="DOI">
@@ -15,77 +15,104 @@
 
 **WaLSAlib** is a companion repository to [**WaLSAtools**](https://github.com/WaLSAteam/WaLSAtools), collecting practical workflow routines developed within the WaLSA Team to prepare *analysis-ready* products and time series for wave/oscillation studies (and related diagnostics). The focus here is on upstream and auxiliary steps that often sit between calibrated observations and the actual wave analysis.
 
+WaLSAlib and its LineFit module are introduced in [Jafarzadeh et al. (2026)](https://doi.org/10.3389/fspas.2026.1843842), *Frontiers in Astronomy and Space Sciences*.
+
 ## Scope and philosophy
 Many routines in WaLSAlib are motivated by (and initially developed for) **Solar Physics** use cases — e.g., spectroscopy/spectro-polarimetry and time-series imaging — although they may be useful more broadly.
 
 ## Included modules
 
-- **LineFit**: adaptive multi-line spectral fitting, line-core intensities, and LOS velocities. Its published implementation and original proof-of-principle notebooks are unchanged.
+- **LineFit**: adaptive multi-line spectral fitting, line-core intensities, and LOS velocities.
 - **SoFT**: solar feature detection, association, and tabulation, maintained independently at [mib-unitn/SoFT](https://github.com/mib-unitn/SoFT).
 - **SoFTg**: classical granule segmentation and optional UNet++ training/inference, maintained independently at [mib-unitn/SoFTg](https://github.com/mib-unitn/SoFTg).
 
-Upstream algorithms are pinned to reviewed commits, bundled with the package, and adapted for Python namespace imports and bounded temporary-directory cleanup. Installation never fetches Git repositories. See [upstream integration](https://github.com/WaLSAteam/WaLSAlib/blob/main/docs/upstream.md).
+SoFT and SoFTg are bundled with WaLSAlib. See [upstream components](https://github.com/WaLSAteam/WaLSAlib/blob/main/docs/upstream.md) for source versions and maintenance instructions.
 
 ## Relationship to WaLSAtools
-- **WaLSAlib**: preprocessing / preparation workflows (e.g., fitting, motion magnification, feature detection)
+- **WaLSAlib**: spectral fitting, magnetic feature tracking, and granule segmentation
 - **WaLSAtools**: wave and oscillation analysis methods (FFT/Welch, wavelets, cross-spectra, significance, etc.)
 
 ## Installation
 
-Python 3.10 or newer is required. After the first PyPI publication of this release:
+Python 3.10 or newer is required. Install the package with:
 
 ```bash
-python -m pip install WaLSAlib
+pip install WaLSAlib
 ```
 
-Until publication, install this checkout:
+To install from a source checkout:
 
 ```bash
-python -m pip install .
+pip install .
 # For development:
-python -m pip install -e '.[test,build]'
+pip install -e '.[test,build]'
 ```
 
-The base installation includes LineFit, SoFT tracking, and classical SoFTg segmentation. Optional workflows:
-
-```bash
-python -m pip install 'WaLSAlib[softg]'        # UNet++ training and prediction
-python -m pip install 'WaLSAlib[softg-gui]'    # interactive labeling (desktop/display required)
-python -m pip install 'WaLSAlib[soft-extras]' # SoFT SunPy / EMD helpers
-python -m pip install 'WaLSAlib[walsatools]'   # companion wave analysis library
-```
+The base installation includes LineFit, SoFT tracking, and classical SoFTg segmentation.
 
 ## Quick start
 
 ```python
 from WaLSAlib import LineFit, SoFT, SoFTg
-# Existing code also works: from WaLSAlib import linefit
-
-# LineFit is the existing linefit callable, with the same arguments and results.
-# result = LineFit(spectra, wavelengths=wavelengths, refwavelength=centres, ...)
-
-# image is a 2D NumPy array; parameters depend on instrument and data units.
-# magnetic_labels = SoFT.detection(image, l_thr=20, sign="pos")
-# labels, seeds, skeleton = SoFTg.segment_solar_granules(image, plate_scale=50)
 ```
 
-Use `SoFT.track_all(...)` for the upstream FITS tracking pipeline and `SoFT.extras` for optional analysis helpers. Give tracking a dedicated working directory containing `00-data/` and a trailing path separator: the pipeline resets its `01-mask/`, `02-id/`, and `03-assoc/` outputs on each run. ML tools live at `SoFTg.model`, `SoFTg.predict`, and `SoFTg.train`. For command-line workflows:
+### Spectral line fitting
+
+`LineFit` accepts a spectrum or a sequence of spectra, a wavelength axis, rest wavelengths, and line labels:
+
+```python
+velocity, intensity = LineFit(
+    spectra,
+    wavelengths=wavelengths,
+    refwavelength=rest_wavelengths,
+    element=line_labels,
+)
+```
+
+Wavelengths are expressed in nm and velocities in km/s. `linefit` is also available as an alias for `LineFit`. See the [LineFit examples](https://github.com/WaLSAteam/WaLSAlib/tree/main/examples/LineFit_Frontiers) for data preparation, fitting, and analysis workflows.
+
+### Solar feature tracking
+
+For a two-dimensional magnetogram, specify a detection threshold in the image's intensity units:
+
+```python
+labels = SoFT.detection(magnetogram, l_thr=20, sign="pos")
+labels = SoFT.identification(labels, min_size=4)
+```
+
+`SoFT.track_all(...)` runs detection, association, and tabulation on a FITS sequence. Supply a dedicated working directory containing `00-data/`, with a trailing path separator. Each run replaces the contents of `01-mask/`, `02-id/`, and `03-assoc/`. Optional SunPy and EMD analysis functions are available through `SoFT.extras`.
+
+### Granule segmentation
+
+For a two-dimensional continuum image, specify the plate scale in km per pixel:
+
+```python
+granules, seeds, skeleton = SoFTg.segment_solar_granules(
+    continuum_image, plate_scale=50
+)
+```
+
+The UNet++ workflows use user-supplied training data and model checkpoints. Install the `softg` extra to access `SoFTg.model`, `SoFTg.predict`, and `SoFTg.train`:
 
 ```bash
 python -m WaLSAlib._vendor.softg.train --help
 python -m WaLSAlib._vendor.softg.predict --help
 ```
 
-Provide your own training data and trained checkpoint; model weights are not bundled. Importing WaLSAlib does not load PyTorch, download weights, or choose a GUI backend.
+## Contributing
 
-Original LineFit publication examples remain in [examples/LineFit_Frontiers](https://github.com/WaLSAteam/WaLSAlib/tree/main/examples/LineFit_Frontiers), including the original PoP CNN notebook and outputs. They are repository examples and are excluded from PyPI artifacts.
+See [CONTRIBUTING.md](https://github.com/WaLSAteam/WaLSAlib/blob/main/CONTRIBUTING.md) for development and validation requirements, and the [release guide](https://github.com/WaLSAteam/WaLSAlib/blob/main/docs/release.md) for publishing instructions.
 
-## Contributing and releases
+## Citation
 
-See [CONTRIBUTING.md](https://github.com/WaLSAteam/WaLSAlib/blob/main/CONTRIBUTING.md), the [repository review](https://github.com/WaLSAteam/WaLSAlib/blob/main/docs/repository-review.md), and [release instructions](https://github.com/WaLSAteam/WaLSAlib/blob/main/docs/release.md). Upstream refreshes propose pull requests; scientific review and acceptance remain with maintainers.
+The primary reference for WaLSAlib and LineFit is:
 
-## Citation and licenses
+Jafarzadeh, S., Jess, D. B., Stangalini, M., et al. (2026). *Frontiers in Astronomy and Space Sciences*, **13**, 1843842. [doi:10.3389/fspas.2026.1843842](https://doi.org/10.3389/fspas.2026.1843842).
 
-Please cite the original methods as well as WaLSAlib ([Zenodo](https://doi.org/10.5281/zenodo.23043078)). SoFT's reference is [Berretti et al. (2025)](https://doi.org/10.1051/0004-6361/202452665). SoFTg's upstream README requests citation of Berretti et al. (2026); consult the upstream project for its final bibliographic details.
+Please cite this paper when using WaLSAlib or LineFit in research. The software archive is available on [Zenodo](https://doi.org/10.5281/zenodo.23043078).
 
-Native WaLSAlib code remains Apache-2.0 (see LICENSE). SoFT and SoFTg retain GPLv3. **The combined distribution must be redistributed in compliance with GPLv3**, while retaining the Apache notices for the native code. The SPDX expression `Apache-2.0 AND GPL-3.0-only` records both sets of obligations; it is not a choice of licenses. See [THIRD_PARTY_NOTICES.md](https://github.com/WaLSAteam/WaLSAlib/blob/main/THIRD_PARTY_NOTICES.md) for provenance and adaptation details.
+For analyses using SoFT, also cite [Berretti et al. (2025)](https://doi.org/10.1051/0004-6361/202452665). For SoFTg, cite Berretti et al. (2026); see the [upstream project](https://github.com/mib-unitn/SoFTg) for bibliographic details.
+
+## License
+
+WaLSAlib code is licensed under Apache-2.0 (see LICENSE). SoFT and SoFTg are licensed under GPLv3. **The combined distribution must be redistributed in compliance with GPLv3**, while retaining the Apache notices for the native code. The SPDX expression `Apache-2.0 AND GPL-3.0-only` records both sets of obligations; it is not a choice of licenses. See [THIRD_PARTY_NOTICES.md](https://github.com/WaLSAteam/WaLSAlib/blob/main/THIRD_PARTY_NOTICES.md) for provenance and adaptation details.
