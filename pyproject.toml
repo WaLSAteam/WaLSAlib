@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0 AND GPL-3.0-only"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "vendor/SoFT/LICENSE", "vendor/SoFTg/LICENSE"]
-authors = [{name = "WaLSA Team"}]
+authors = [{name = "WaLSA Team - Shahin Jafarzadeh", email = "Shahin.Jafarzadeh@WaLSA.team"}]
 keywords = ["solar physics", "spectroscopy", "feature tracking", "granulation"]
 classifiers = [
   "Development Status :: 4 - Beta",
