@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "WaLSAlib"
-version = "1.1.0"
+version = "1.1.1"
 description = "WaLSA auxiliary routines for spectroscopy and solar feature tracking."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -33,7 +33,7 @@ softg = ["torch>=2.6", "torchvision>=0.21", "lightning>=2.5", "opencv-python-hea
 softg-gui = ["PyQt5>=5.15", "opencv-python-headless>=4.8", "torch>=2.6"]
 walsatools = ["WaLSAtools"]
 test = ["pytest>=8"]
-build = ["build>=1.2", "twine>=6", "setuptools>=77", "wheel"]
+build = ["build>=1.2", "twine>=6", "setuptools>=77", "wheel", "tomli>=2; python_version < '3.11'"]
 
 [project.urls]
 Homepage = "https://walsa.team"

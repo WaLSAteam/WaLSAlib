@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """Audit wheel and sdist contents, licenses, and PyPI metadata before upload."""
 from email.parser import BytesParser
+from email.utils import getaddresses
 import json
 from pathlib import Path, PurePosixPath
 import sys
 import tarfile
 import zipfile
+
+try:
+    import tomllib
+except ModuleNotFoundError:
+    import tomli as tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -33,7 +39,8 @@ def sdist_files():
         "README.md", "THIRD_PARTY_NOTICES.md", "build_support.py", "pyproject.toml",
         "setup.cfg", "docs/release.md", "docs/upstream.md",
         "tests/release/test_public_api.py", "tools/check_dist.py",
-        "tools/sync_upstreams.py", "vendor/upstream-lock.json",
+        "tools/sync_upstreams.py", "tools/check_release.py",
+        "tests/release/test_release_policy.py", "vendor/upstream-lock.json",
     }
     files.update("src/" + name for name in EXPECTED_MODULES)
     lock = json.loads((ROOT / "vendor/upstream-lock.json").read_text())
@@ -60,7 +67,15 @@ def check_sdist_files(names):
 
 def check_metadata(content):
     metadata = BytesParser().parsebytes(content)
-    assert metadata["Name"] == "WaLSAlib"
+    with (ROOT / "pyproject.toml").open("rb") as handle:
+        project = tomllib.load(handle)["project"]
+    assert metadata["Name"] == project["name"]
+    assert metadata["Version"] == project["version"], "Distribution version differs from pyproject.toml"
+    authors = project.get("authors", [])
+    names = ", ".join(author["name"] for author in authors if "email" not in author) or None
+    addresses = [(author.get("name", ""), author["email"]) for author in authors if "email" in author]
+    assert metadata.get("Author") == names, "Distribution author differs from pyproject.toml"
+    assert getaddresses(metadata.get_all("Author-email", [])) == addresses, "Distribution author email differs from pyproject.toml"
     assert metadata["Requires-Python"] == ">=3.10"
     assert metadata["License-Expression"] == "Apache-2.0 AND GPL-3.0-only"
     assert len(metadata.get_all("License-File", [])) == 4

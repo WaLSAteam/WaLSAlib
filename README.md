@@ -6,7 +6,7 @@
 
 # WaLSAlib &ndash; WaLSA Library of Auxiliary Routines
 <p align="left">
-    <a href="#"><img src="https://img.shields.io/badge/WaLSAlib-v1.1.0-0066cc"></a> 
+    <a href="#"><img src="https://img.shields.io/badge/WaLSAlib-v1.1.1-0066cc"></a>
     <a href="https://walsa.team" target="_blank"><img src="https://img.shields.io/badge/powered%20by-WaLSA%20Team-000d1a"></a>
     <a href="#"><img src="https://img.shields.io/badge/license-Apache%202.0%20%2B%20GPLv3-green"></a>
     <a href="https://doi.org/10.5281/zenodo.23043078"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23043078-blue.svg" alt="DOI"></a>
@@ -16,6 +16,15 @@
 **WaLSAlib** is a companion repository to [**WaLSAtools**](https://github.com/WaLSAteam/WaLSAtools), collecting practical workflow routines developed within the WaLSA Team to prepare *analysis-ready* products and time series for wave/oscillation studies (and related diagnostics). The focus here is on upstream and auxiliary steps that often sit between calibrated observations and the actual wave analysis.
 
 WaLSAlib and its LineFit module are introduced in [Jafarzadeh et al. (2026)](https://doi.org/10.3389/fspas.2026.1843842), *Frontiers in Astronomy and Space Sciences*.
+
+---
+
+⭐ **If you find WaLSAtools useful**, please consider giving it a star (click the ⭐ at the top right of this page).  
+It helps others discover the project and supports the growth of an open, cross-disciplinary wave analysis community.
+
+🔔 To stay updated on new releases and features, click **“Watch → Custom → Releases”** at the top of the page.
+
+---
 
 ## Scope and philosophy
 Many routines in WaLSAlib are motivated by (and initially developed for) **Solar Physics** use cases — e.g., spectroscopy/spectro-polarimetry and time-series imaging — although they may be useful more broadly.
@@ -55,6 +64,14 @@ The base installation includes LineFit, SoFT tracking, and classical SoFTg segme
 ```python
 from WaLSAlib import LineFit, SoFT, SoFTg
 ```
+
+The three public names accept any capitalization, for example:
+
+```python
+from WaLSAlib import Linefit, soft, softg
+```
+
+These aliases refer to the same fitting function and tracking namespaces. The package name is `WaLSAlib`; dotted submodule imports and function argument names follow their documented spelling.
 
 ### Spectral line fitting
 

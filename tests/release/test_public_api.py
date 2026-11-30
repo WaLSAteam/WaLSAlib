@@ -1,5 +1,6 @@
 """Installed public API and small, deterministic scientific contract checks."""
 import importlib.util
+import itertools
 import os
 from pathlib import Path
 import subprocess
@@ -18,6 +19,39 @@ def test_public_imports_and_legacy_alias():
     assert LineFit is linefit is WaLSA_LineFit
     assert callable(SoFT.detection)
     assert callable(SoFTg.segment_solar_granules)
+
+
+@pytest.mark.parametrize("canonical", ["LineFit", "SoFT", "SoFTg"])
+def test_all_public_name_capitalizations(canonical):
+    import WaLSAlib
+    expected = getattr(WaLSAlib, canonical)
+    for letters in itertools.product(*[(letter.lower(), letter.upper()) for letter in canonical]):
+        spelling = "".join(letters)
+        namespace = {}
+        exec(f"from WaLSAlib import {spelling} as imported", namespace)
+        assert namespace["imported"] is expected, spelling
+        assert getattr(WaLSAlib, spelling) is expected, spelling
+
+
+@pytest.mark.parametrize("spelling, canonical", [
+    ("lInEfIt", "LineFit"), ("sOfT", "SoFT"), ("sOfTg", "SoFTg"),
+])
+def test_mixed_case_first_import_is_lazy(spelling, canonical):
+    code = f"""
+import sys
+from WaLSAlib import {spelling} as first
+from WaLSAlib import {canonical} as canonical
+assert first is canonical
+assert not {{'torch', 'lightning', 'cv2', 'sunpy', 'WaLSAtools'}} & sys.modules.keys()
+assert not {{'soft', 'utils', 'model', 'dataset'}} & sys.modules.keys()
+"""
+    subprocess.run([sys.executable, "-c", code], cwd=ROOT.parent, check=True)
+
+
+def test_unknown_public_name_raises_attribute_error():
+    import WaLSAlib
+    with pytest.raises(AttributeError, match="has no attribute"):
+        getattr(WaLSAlib, "softgg")
 
 
 def test_imports_do_not_load_optional_stacks():
