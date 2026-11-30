@@ -1,6 +1,12 @@
 # Changelog
 
-## 1.1.0 (Unreleased)
+## 1.1.1 (Unreleased)
+
+- Case-insensitive public imports for LineFit, SoFT, and SoFTg.
+- Author name and email in package metadata.
+- Release-tag validation against the current main commit and distribution metadata checks.
+
+## 1.1.0
 
 - Public imports for `LineFit`, `SoFT`, and `SoFTg`, with `linefit` as a callable alias.
 - Solar feature tracking and granule segmentation from pinned SoFT and SoFTg sources.

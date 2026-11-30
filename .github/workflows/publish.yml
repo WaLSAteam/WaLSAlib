@@ -20,21 +20,15 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
-      - name: Require a version tag matching the package
+      - name: Validate release tag and current main commit
         env:
           REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
-        run: |
-          python - <<'CHECK'
-          import os, tomllib
-          with open('pyproject.toml', 'rb') as handle:
-              version = tomllib.load(handle)['project']['version']
-          assert os.environ['REF_TYPE'] == 'tag', 'Run this workflow on a reviewed release tag'
-          assert os.environ['REF_NAME'] == 'v' + version, 'Tag must match package version'
-          CHECK
+        run: python tools/check_release.py
   validate:
     needs: release-tag
     uses: ./.github/workflows/ci.yml
