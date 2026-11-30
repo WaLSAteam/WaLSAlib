@@ -1,0 +1,17 @@
+include README.md LICENSE THIRD_PARTY_NOTICES.md pyproject.toml
+include CONTRIBUTING.md CHANGELOG.md build_support.py
+recursive-include vendor *.py *.md *.json LICENSE requirements.txt
+include tools/check_dist.py tools/sync_upstreams.py
+include tests/release/test_public_api.py
+include docs/release.md docs/upstream.md
+prune src
+include src/WaLSAlib/__init__.py src/WaLSAlib/SoFT.py src/WaLSAlib/SoFTg.py
+include src/WaLSAlib/linefit/__init__.py src/WaLSAlib/linefit/WaLSA_LineFit.py
+include src/WaLSAlib/_vendor/__init__.py
+recursive-include src/WaLSAlib/_vendor/soft *.py
+recursive-include src/WaLSAlib/_vendor/softg *.py
+prune examples
+prune build
+prune dist
+prune .github
+global-exclude *.py[cod] .DS_Store

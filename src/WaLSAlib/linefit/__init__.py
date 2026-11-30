@@ -1,9 +1,6 @@
-"""
-LineFit module (adaptive Voigt spectral line fitting).
+"""Adaptive Voigt spectral line fitting.
 
-The implementation lives in WaLSA_LineFit.py.
-We provide a simple alias:
-    linefit.linefit  -> WaLSA_LineFit
+The linefit callable is an alias for WaLSA_LineFit in WaLSA_LineFit.py.
 """
 
 from .WaLSA_LineFit import WaLSA_LineFit as linefit

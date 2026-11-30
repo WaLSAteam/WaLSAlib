@@ -60,7 +60,7 @@
       "cov_2sigma": 0.7333333333333333,
       "cov_3sigma": 0.8833333333333333
     },
-    "note": "Fallback uses pre-computed LineFit targets in this PoP. In production, fallback would invoke LineFit for flagged time steps only."
+    "note": "Fallback predictions use cached LineFit targets for flagged time steps."
   },
   "timing": {
     "emulator_infer_pass_ms_valset": 114.00097271000008,
