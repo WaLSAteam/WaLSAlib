@@ -19,7 +19,7 @@ WaLSAlib and its LineFit module are introduced in [Jafarzadeh et al. (2026)](htt
 
 ---
 
-⭐ **If you find WaLSAtools useful**, please consider giving it a star (click the ⭐ at the top right of this page).  
+⭐ **If you find WaLSAlib useful**, please consider giving it a star (click the ⭐ at the top right of this page).  
 It helps others discover the project and supports the growth of an open, cross-disciplinary wave analysis community.
 
 🔔 To stay updated on new releases and features, click **“Watch → Custom → Releases”** at the top of the page.
