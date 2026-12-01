@@ -16,7 +16,8 @@ jobs:
   validate-candidate:
     runs-on: ubuntu-latest
     outputs:
-      changed: ${{ steps.patch.outputs.changed }}
+      changed: ${{ steps.summary.outputs.changed }}
+      attention: ${{ steps.summary.outputs.attention }}
     env:
       WALSALIB_REQUIRE_ML: "1"
       MPLBACKEND: Agg
@@ -28,10 +29,16 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - run: python tools/sync_upstreams.py --update
-      - run: python tools/sync_upstreams.py --check
+      - name: Inspect all upstream files and prepare selected sources
+        id: refresh
+        continue-on-error: true
+        run: python tools/sync_upstreams.py --update --report-dir "$RUNNER_TEMP/upstream-review"
       - name: Validate candidate distributions and numerical contracts
+        id: validation
+        if: steps.refresh.outcome == 'success'
+        continue-on-error: true
         run: |
+          python tools/sync_upstreams.py --check
           python -m pip install build twine pytest setuptools
           python -m build
           python -m twine check --strict dist/*
@@ -39,24 +46,45 @@ jobs:
           python -m pip install "$(find dist -name '*.whl' -print -quit)[softg]"
           python -m pip check
           python -m pytest tests/release -q
-      - name: Prepare a source-only proposal
-        id: patch
+      - name: Preserve the review report and validation result
+        id: summary
+        if: always()
+        env:
+          VALIDATION_RESULT: ${{ steps.validation.outcome }}
         run: |
-          git diff --binary -- vendor src/WaLSAlib/_vendor > /tmp/upstream-update.patch
-          if test -s /tmp/upstream-update.patch; then
-            echo 'changed=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'changed=false' >> "$GITHUB_OUTPUT"
-          fi
+          python tools/upstream_report.py "$RUNNER_TEMP/upstream-review" --validation "$VALIDATION_RESULT"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          directory = Path(os.environ['RUNNER_TEMP']) / 'upstream-review'
+          report = json.loads((directory / 'report.json').read_text())
+          full = (directory / 'report.md').read_text()
+          summary = full[:50000]
+          if len(full) > 50000:
+              summary += '\n\nFull report and inventories are in the upstream-review artifact.\n'
+          (directory / 'summary.md').write_text(summary)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as handle:
+              handle.write(summary)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as handle:
+              handle.write('changed=' + str(report['changed']).lower() + '\n')
+              handle.write('attention=' + str(report['attention']).lower() + '\n')
+          PY
+      - name: Prepare a source-only proposal
+        if: steps.summary.outputs.changed == 'true' && steps.summary.outputs.attention == 'false'
+        run: git diff --binary -- vendor src/WaLSAlib/_vendor > "$RUNNER_TEMP/upstream-review/update.patch"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.patch.outputs.changed == 'true'
+        if: always()
         with:
-          name: upstream-proposal
-          path: /tmp/upstream-update.patch
+          name: upstream-review
+          path: ${{ runner.temp }}/upstream-review/
+          retention-days: 90
           if-no-files-found: error
+      - name: Require maintainer attention for blocked updates
+        if: steps.summary.outputs.attention == 'true'
+        run: exit 1
   propose:
     needs: validate-candidate
-    if: needs.validate-candidate.outputs.changed == 'true'
+    if: needs.validate-candidate.outputs.changed == 'true' && needs.validate-candidate.outputs.attention == 'false'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -67,33 +95,61 @@ jobs:
           fetch-depth: 0
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: upstream-proposal
-          path: /tmp/upstream-proposal
+          name: upstream-review
+          path: /tmp/upstream-review
       - name: Push the validated proposal and open a review PR
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          git apply --index /tmp/upstream-proposal/upstream-update.patch
+          test -s /tmp/upstream-review/update.patch
+          git apply --index /tmp/upstream-review/update.patch
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update pinned SoFT and SoFTg sources'
+          git commit -m 'Update pinned upstream sources'
           branch=upstream-sync
           # This branch is reserved for generated proposals, never for hand edits.
           if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
             git fetch origin "$branch:refs/remotes/origin/$branch"
           fi
           git push --force-with-lease origin "HEAD:refs/heads/$branch"
-          cat > /tmp/upstream-pr.md <<'BODY'
-          Refresh the pinned SoFT/SoFTg source snapshots and regenerate namespace import adapters.
-
-          Source hashes, runtime adapters, distribution contents, numerical parity, and ML interfaces are checked by the upstream update workflow.
-
-          Review source versions, dependency and license changes, and numerical results before merging. See docs/upstream.md for the validation procedure.
-          BODY
+          cp /tmp/upstream-review/summary.md /tmp/upstream-pr.md
+          printf '\nValidation passed. Review numerical results before acceptance.\n\nWorkflow: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> /tmp/upstream-pr.md
           number=$(gh pr list --head "$branch" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number // empty')
           if test -n "$number"; then
-            gh pr edit "$number" --title 'Update pinned SoFT and SoFTg sources' --body-file /tmp/upstream-pr.md
+            gh pr edit "$number" --title 'Update pinned upstream sources' --body-file /tmp/upstream-pr.md
           else
-            gh pr create --head "$branch" --base "$BASE_BRANCH" --title 'Update pinned SoFT and SoFTg sources' --body-file /tmp/upstream-pr.md
+            gh pr create --head "$branch" --base "$BASE_BRANCH" --title 'Update pinned upstream sources' --body-file /tmp/upstream-pr.md
+          fi
+  notify:
+    needs: [validate-candidate, propose]
+    if: always() && (needs.validate-candidate.result == 'failure' || needs.propose.result == 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: upstream-review
+          path: /tmp/upstream-review
+      - name: Open or update the upstream review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if test -f /tmp/upstream-review/summary.md; then
+            cp /tmp/upstream-review/summary.md /tmp/upstream-issue.md
+          else
+            printf 'Upstream inspection did not complete. Inspect the workflow failure.\n' > /tmp/upstream-issue.md
+          fi
+          printf '\nMaintainer review is required. No update was accepted automatically.\n\nWorkflow: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> /tmp/upstream-issue.md
+          number=$(gh issue list --state open --search '"Upstream changes require review" in:title' --json number,title --jq '.[] | select(.title == "Upstream changes require review") | .number' | head -n 1)
+          if test -n "$number"; then
+            gh issue edit "$number" --body-file /tmp/upstream-issue.md
+            printf 'A new upstream inspection requires review. See the updated issue description.\n\nWorkflow: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > /tmp/upstream-comment.md
+            gh issue comment "$number" --body-file /tmp/upstream-comment.md
+          else
+            gh issue create --title 'Upstream changes require review' --body-file /tmp/upstream-issue.md
           fi
