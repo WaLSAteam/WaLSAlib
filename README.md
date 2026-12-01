@@ -33,8 +33,8 @@ Many routines in WaLSAlib are motivated by (and initially developed for) **Solar
 
 - **LineFit**: adaptive multi-line spectral fitting, line-core intensities, and LOS velocities.
 - **SoFT**: solar feature detection, association, and tabulation, maintained independently at [mib-unitn/SoFT](https://github.com/mib-unitn/SoFT).
-- **SoFTg**: classical granule segmentation and optional UNet++ training/inference, maintained independently at [mib-unitn/SoFTg](https://github.com/mib-unitn/SoFTg).
-
+- **SoFTg**: classical granule segmentation and lightweight UNet++ training/inference pipelines for custom datasets, maintained independently at [mib-unitn/SoFTg](https://github.com/mib-unitn/SoFTg).
+  
 Additional routines and modules will be added in future releases.
 
 SoFT and SoFTg are bundled with WaLSAlib. See [upstream components](https://github.com/WaLSAteam/WaLSAlib/blob/main/docs/upstream.md) for source versions and maintenance instructions.
