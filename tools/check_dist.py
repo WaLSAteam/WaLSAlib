@@ -41,6 +41,7 @@ def sdist_files():
         "tests/release/test_public_api.py", "tools/check_dist.py",
         "tools/sync_upstreams.py", "tools/check_release.py",
         "tests/release/test_release_policy.py", "vendor/upstream-lock.json",
+        "tools/upstream_report.py", "tests/release/test_upstream_report.py",
     }
     files.update("src/" + name for name in EXPECTED_MODULES)
     lock = json.loads((ROOT / "vendor/upstream-lock.json").read_text())
