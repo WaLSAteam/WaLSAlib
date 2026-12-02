@@ -1,0 +1,51 @@
+{% extends "main.html" %}
+{% block extrahead %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'assets/stylesheets/homepage.css' | url }}">
+{% endblock %}
+{% block tabs %}
+  {{ super() }}
+  <style>.md-header{position:initial}.md-main__inner{margin:0}.md-content{display:none}@media screen and (min-width:60em){.md-sidebar--secondary{display:none}}@media screen and (min-width:76.25em){.md-sidebar--primary{display:none}}</style>
+  <section class="tx-container wl-home" aria-labelledby="home-title">
+    <div class="md-grid md-typeset">
+      <div class="tx-hero wl-home-grid">
+        <div class="wl-home-copy">
+          <h1 id="home-title"><strong>Documentation for<br><span>WaLSAlib</span> &ndash;<br>Library of Auxiliary Routines</strong></h1>
+          <p><strong>WaLSAlib</strong> is a Python library of auxiliary routines for solar physics. It provides methods for extracting and characterising measurements from spectra and image sequences, with an emphasis on reproducible scientific analysis.</p>
+          <p>Developed within the <a href="https://WaLSA.team">WaLSA Team</a>, it can be used independently or alongside <a href="https://WaLSA.tools">WaLSAtools</a> for wave and oscillation studies. The library is being expanded with additional routines and modules to support a broader range of solar research.</p>
+          <div class="wl-home-actions">
+            <a href="{{ 'getting-started/installation/' | url }}" class="md-button md-button--primary">Getting started</a>
+            <a href="{{ config.repo_url }}" class="md-button">Go to GitHub</a>
+          </div>
+        </div>
+        <section class="wl-library" aria-labelledby="library-heading">
+          <p class="wl-library-label">THE LIBRARY</p>
+          <h2 id="library-heading">Choose your starting point</h2>
+          <div class="wl-module-stack">
+            <a class="wl-module-card" href="{{ 'modules/linefit/' | url }}">
+              <span class="wl-module-category">Spectroscopy</span>
+              <h3>LineFit</h3>
+              <p>Fit evolving spectral lines and measure line-core intensity and line-of-sight velocity.</p>
+            </a>
+            <a class="wl-module-card" href="{{ 'modules/soft/' | url }}">
+              <span class="wl-module-category">Feature tracking</span>
+              <h3>SoFT</h3>
+              <p>Detect solar features, follow their identities, and measure how their properties change.</p>
+            </a>
+            <a class="wl-module-card" href="{{ 'modules/softg/' | url }}">
+              <span class="wl-module-category">Granule segmentation</span>
+              <h3>SoFTg</h3>
+              <p>Identify granules and intergranular lanes, with optional model training and prediction.</p>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+{% block content %}{% endblock %}
+{% block footer %}
+  <div class="wl-home-footer">
+    {{ super() }}
+  </div>
+{% endblock %}

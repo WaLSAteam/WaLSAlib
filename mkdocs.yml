@@ -1,0 +1,162 @@
+site_name: WaLSAlib
+site_url: https://lib.WaLSA.tools/
+site_description: Python routines for spectral line fitting, solar feature tracking,
+  and granule segmentation — the WaLSA Library of Auxiliary Routines.
+site_author: WaLSA Team
+repo_name: WaLSAlib
+repo_url: https://github.com/WaLSAteam/WaLSAlib
+edit_uri: tree/main/docs/
+copyright: Copyright &copy; 2026 <a href="https://WaLSA.team" target="_blank">WaLSA
+  Team</a>
+strict: true
+exclude_docs: '/theme/
+
+  /hooks/
+
+  /examples/source/*.md
+
+  '
+theme:
+  name: null
+  custom_dir: docs/theme
+  static_templates:
+  - 404.html
+  include_search_page: false
+  search_index_only: true
+  language: en
+  features:
+  - navigation.sections
+  - navigation.tabs
+  - navigation.top
+  - search.highlight
+  - search.suggest
+  - toc.integrate
+  - navigation.indexes
+  - content.code.annotate
+  - navigation.expand
+  palette:
+    scheme: default
+    primary: deep-orange
+    accent: red
+  font:
+    text: Roboto
+    code: Roboto Mono
+  favicon: images/misc/favicon.png
+  icon:
+    logo: logo
+    repo: fontawesome/brands/github
+nav:
+- Home: index.md
+- Getting started:
+  - Introduction: getting-started/introduction.md
+  - Installation: getting-started/installation.md
+  - Data and units: getting-started/data-and-units.md
+  - Troubleshooting: getting-started/troubleshooting.md
+- Modules:
+  - WaLSAlib: modules/index.md
+  - LineFit:
+    - Overview: modules/linefit/index.md
+    - Fitting workflow: modules/linefit/workflow.md
+    - Windows, blends, and reversals: modules/linefit/windows.md
+    - Outputs and interpretation: modules/linefit/outputs.md
+  - SoFT:
+    - Overview: modules/soft/index.md
+    - FITS sequence tracking: modules/soft/tracking.md
+    - Outputs and interpretation: modules/soft/outputs.md
+  - SoFTg:
+    - Overview: modules/softg/index.md
+    - Classical segmentation: modules/softg/segmentation.md
+    - Training and prediction: modules/softg/machine-learning.md
+  - Examples:
+    - Overview: examples/index.md
+    - Worked examples — Frontiers:
+      - Overview: examples/frontiers.md
+      - Synthetic spectral testbed: examples/linefit-testbed.md
+      - Spectral line fitting: examples/linefit-fitting.md
+      - Line-centre estimators: examples/linefit-comparison.md
+      - LOS-velocity time series: examples/linefit-velocities.md
+      - Wave diagnostics: examples/linefit-wave-diagnostics.md
+      - Supplementary residual series: examples/linefit-residuals.md
+    - SoFT basic usage: examples/soft.md
+  - Under the Hood:
+    - Main routines: reference/index.md
+    - LineFit: reference/linefit.md
+    - SoFT: reference/soft.md
+    - SoFTg: reference/softg.md
+- About:
+  - Contribution: about/contributing.md
+  - Development: about/development.md
+  - Documentation website: about/documentation.md
+  - License and Credits: about/license.md
+  - Acknowledgements: about/acknowledgements.md
+  - Citation: about/citation.md
+  - Changelog: about/changelog.md
+plugins:
+- search
+hooks:
+- docs/hooks/reference.py
+markdown_extensions:
+- admonition
+- attr_list
+- def_list
+- footnotes
+- md_in_html
+- tables
+- toc:
+    permalink: true
+- pymdownx.details
+- pymdownx.highlight:
+    anchor_linenums: true
+- pymdownx.inlinehilite
+- pymdownx.superfences
+- pymdownx.tabbed:
+    alternate_style: true
+- abbr
+- pymdownx.emoji:
+    emoji_index: !!python/name:material.extensions.emoji.twemoji
+    emoji_generator: !!python/name:material.extensions.emoji.to_svg
+    options:
+      custom_icons:
+      - docs/theme/.icons
+extra_css:
+- assets/stylesheets/extra.css
+- assets/stylesheets/library.css
+- assets/stylesheets/content-accent.css
+extra:
+  favicon_version: walsa-6a2a7ae1
+  social:
+  - icon: fontawesome/solid/home
+    link: https://WaLSA.team
+  - icon: fontawesome/brands/github
+    link: https://github.com/WaLSAteam
+    name: GitHub
+  - icon: fontawesome/brands/python
+    link: https://pypi.org/project/WaLSAlib/
+    name: PyPI
+  - icon: fontawesome/brands/facebook
+    link: https://www.facebook.com/WaLSAteam
+    name: Facebook
+  - icon: fontawesome/brands/bluesky
+    link: https://bsky.app/profile/walsateam.bsky.social
+    name: Bluesky
+  - icon: fontawesome/brands/x-twitter
+    link: https://x.com/WaLSAteam
+    name: X (Twitter)
+  - icon: fontawesome/brands/linkedin
+    link: https://www.linkedin.com/company/walsa-team
+    name: LinkedIn
+  - icon: fontawesome/brands/instagram
+    link: https://www.instagram.com/WaLSA_team
+    name: Instagram
+  - icon: fontawesome/brands/youtube
+    link: https://www.youtube.com/WaLSAteam
+    name: YouTube
+  - icon: fontawesome/solid/envelope
+    link: mailto:Shahin.Jafarzadeh@WaLSA.team
+    name: Contact us
+  disqus: ''
+not_in_nav: '/upstream.md
+
+  /release.md
+
+  '

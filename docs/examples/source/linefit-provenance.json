@@ -1,0 +1,51 @@
+{
+  "Generate_synthetic_data.ipynb": {
+    "notebook_sha256": "ec57800ee3caec7f95b0704d082523b4086b747c0a2f653357c85b374cf148eb",
+    "source": "linefit-testbed.py",
+    "source_sha256": "956b86adf95da37c24ccee7896d708090244873cc011c053332cabb2db307082",
+    "images": {
+      "linefit-testbed-1.png": "bf9f615d7c022828e7e2416a043e6b25e9f225c2ec6b73a89b084417b2212f31",
+      "linefit-testbed-2.png": "386c834a8c4b735061c228a69c84c065f692036e46627947896d4e0c7b203172"
+    }
+  },
+  "Figure2.ipynb": {
+    "notebook_sha256": "354fa72b615319f962fd7605dfe1f12c102399edada192ee78f251169b3779e0",
+    "source": "linefit-fitting.py",
+    "source_sha256": "137fd50566e2d6f7ef71deb87868a054d7ef25671d3404a95bdd18d666924cd4",
+    "images": {
+      "linefit-fitting-1.png": "29d7fbc602ae0ab3fe020edd9443796037f4b176c312474074e42f2288192c31"
+    }
+  },
+  "Figure3.ipynb": {
+    "notebook_sha256": "6b7e1ee88ba02538a58d573c8188b5b261d9d10c538e7821d7f085b59117a5df",
+    "source": "linefit-comparison.py",
+    "source_sha256": "20c0afe8310c6f4f3a092af311a2b762537797f86e4ac11cdd936bce1aa8cac2",
+    "images": {
+      "linefit-comparison-1.png": "fb28f2235fc44a43ce891ed206bed86f4696fbf89f650193ac70b193890f1182"
+    }
+  },
+  "Figure4.ipynb": {
+    "notebook_sha256": "5410fa2788049ab368c6ce02c1fbe31c42859a2abacd72ebedb05e4a733e2212",
+    "source": "linefit-velocities.py",
+    "source_sha256": "69b35211ffba3c0ee673f23bd67003f09b032f507e13c2d0fd1553f8ecec6c92",
+    "images": {
+      "linefit-velocities-1.png": "d209a58cec09280427daf87283e858d318682df6345c58cba47988fcec1f8437"
+    }
+  },
+  "Figure5.ipynb": {
+    "notebook_sha256": "dac414d73116e7f435089a7bc9cc0d93b5cd3df041e3f230e0e1233e15616277",
+    "source": "linefit-wave-diagnostics.py",
+    "source_sha256": "adbe361ca6a883383a93bb33bdf407e89402e0f301cf6894d6550b9ebb3dedd6",
+    "images": {
+      "linefit-wave-diagnostics-1.png": "0589db992ce054cbbbbc4e2facb96473eab59bcdd1ff2537c2d80cafdd6a69fc"
+    }
+  },
+  "Figures_S1.ipynb": {
+    "notebook_sha256": "273bacd8b1bb0d05c3b390bcc73340a7dfd659be2ed199baa5306bb4060a9ee7",
+    "source": "linefit-residuals.py",
+    "source_sha256": "5396986bc2cfd7b1fbf09c45b4c16717156dc06ee1ff6e5c4a7c6b425a972733",
+    "images": {
+      "linefit-residuals-1.png": "b00cb2c218f56187d4b9dd1526077bae4d2dbea8ba6d450caf75a0ba773da175"
+    }
+  }
+}

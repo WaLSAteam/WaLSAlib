@@ -1,0 +1,21 @@
+/* Blue accents for documentation content; the shared chrome retains WaLSA colours. */
+.md-main, .md-search {
+  --wl-content-blue:#1478cc;
+  --md-typeset-a-color:#1478cc;
+  --md-accent-fg-color:#1478cc;
+  --md-accent-fg-color--transparent:rgba(20,120,204,.1);
+}
+.md-main .md-typeset a, .md-main .md-nav__link--active,
+.md-search-result__article--document .md-search-result__title,
+.md-search-result__link:hover { color:#1478cc; }
+.md-main .md-nav__link:hover { color:#1478cc; }
+.md-main .md-nav__link--active { --md-primary-fg-color:#1478cc; }
+.md-main .md-nav__item--active>.md-nav__link { color:#1478cc; }
+.md-main .md-typeset :is(.admonition,details)[class*="walsa-"] { border-color:#1478cc; }
+.md-main .md-typeset [class*="walsa-"]>:is(.admonition-title,summary) {
+  background-color:rgba(20,120,204,.08);
+  border-color:#1478cc;
+}
+.md-main .md-typeset [class*="walsa-"]>:is(.admonition-title,summary)::before { background-color:#1478cc; }
+.md-main .md-typeset a:hover { color:#075da6; }
+[dir="ltr"] .md-main .md-nav--integrated > .md-nav__list > .md-nav__item--active .md-nav--secondary { border-left-color:#1478cc; }

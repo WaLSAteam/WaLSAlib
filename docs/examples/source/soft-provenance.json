@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/mib-unitn/SoFT",
+  "commit": "4de0a50844a655f427a7f9791e12ce32c953e6c4",
+  "path": "examples/plot_basic_usage.py",
+  "original_sha256": "80602db803362db6fb2c6863aaa72a5e5684859053cf428217197623c01ab1a3",
+  "adapted_sha256": "d0acf56d58414504a40739f6d7ff37f5af90e67f2390e8de0a358c89a52b577e"
+}

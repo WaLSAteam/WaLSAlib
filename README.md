@@ -7,7 +7,7 @@
 # WaLSAlib &ndash; WaLSA Library of Auxiliary Routines
 <p align="left">
     <a href="#"><img src="https://img.shields.io/badge/WaLSAlib-v1.1.1-0066cc"></a>
-    <a href="https://walsa.team" target="_blank"><img src="https://img.shields.io/badge/powered%20by-WaLSA%20Team-000d1a"></a>
+    <a href="https://WaLSA.team" target="_blank"><img src="https://img.shields.io/badge/powered%20by-WaLSA%20Team-000d1a"></a>
     <a href="#"><img src="https://img.shields.io/badge/license-Apache%202.0%20%2B%20GPLv3-green"></a>
     <a href="https://doi.org/10.5281/zenodo.23043078"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23043078-blue.svg" alt="DOI"></a>
     <a href="https://pypi.org/project/WaLSAlib/"><img src="https://img.shields.io/pypi/v/WaLSAlib.svg?v=1" alt="PyPI Latest Release"></a>
@@ -42,6 +42,22 @@ SoFT and SoFTg are bundled with WaLSAlib. See [upstream components](https://gith
 ## Relationship to WaLSAtools
 - **WaLSAlib**: spectral fitting, magnetic feature tracking, and granule segmentation
 - **WaLSAtools**: wave and oscillation analysis methods (FFT/Welch, wavelets, cross-spectra, significance, etc.)
+
+## **Documentation**
+
+<a href="https://lib.WaLSA.tools/" target="_blank"><img align="right" src="docs/images/misc/WaLSAlib_documentation_screenshot.png" alt="WaLSAlib Documentation" width="485" height="auto" /></a>
+
+Complete documentation, including installation guides, module descriptions, and worked examples, is available online:
+
+**[WaLSAlib Documentation](https://lib.WaLSA.tools/)**
+
+The documentation includes:
+
+- Step-by-step installation instructions.
+- Module guides and Python API references.
+- Worked examples from the source repositories.
+
+<br clear="right">
 
 ## Installation
 
