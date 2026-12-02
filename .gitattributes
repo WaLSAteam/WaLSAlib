@@ -1,0 +1,6 @@
+# Preserve source-derived notebook extracts, including Markdown hard line breaks.
+/docs/examples/source/linefit-*.py whitespace=-blank-at-eol,-blank-at-eof
+/docs/examples/source/linefit-*-notices.md whitespace=-blank-at-eol,-blank-at-eof
+
+# Preserve the bundled theme and third-party assets without whitespace rewrites.
+/docs/theme/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

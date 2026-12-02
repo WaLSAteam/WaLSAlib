@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block extrahead %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ config.site_name }}{% if page and not page.is_homepage %} — {{ page.title | striptags }}{% endif %}">
+<meta property="og:description" content="{{ config.site_description }}">
+<link rel="stylesheet" href="{{ 'overrides/assets/stylesheets/main.css' | url }}">
+<link rel="shortcut icon" href="{{ 'images/favicon.ico' | url }}?v={{ config.extra.favicon_version }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ 'images/favicon-32x32.png' | url }}?v={{ config.extra.favicon_version }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ 'images/favicon-16x16.png' | url }}?v={{ config.extra.favicon_version }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ 'images/apple-touch-icon.png' | url }}?v={{ config.extra.favicon_version }}">
+<meta name="theme-color" content="{{ '#ffffff' if page and page.is_homepage else '#000d1a' }}">
+{% endblock %}
+{% block announce %}
+{% endblock %}
