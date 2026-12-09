@@ -2,7 +2,7 @@
 
 **WaLSAlib** — the WaLSA Library of Auxiliary Routines — is a growing Python collection of auxiliary routines for solar physics. Its present workflows cover spectroscopy and time-series imaging, with further routines and modules planned for future releases.
 
-Use its modules independently or as a companion to [WaLSAtools](https://WaLSA.tools), which analyses wave and oscillatory properties of measured signals. Instrument calibration, wavelength calibration, and image registration remain part of the observational preparation.
+Use its modules independently or as a companion to [WaLSAtools](https://WaLSA.tools/), which analyses wave and oscillatory properties of measured signals. Instrument calibration, wavelength calibration, and image registration remain part of the observational preparation.
 
 ## Getting started
 

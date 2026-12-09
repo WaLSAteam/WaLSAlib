@@ -13,6 +13,17 @@ print(version("WaLSAlib"))
 
 Check the [environment guidance](installation.md#check-your-python-environment) if pip targets a different interpreter. Restart a notebook kernel after changing installations. An editable installation points at a specific source folder; pulling another clone does not change it. Avoid naming a script `WaLSAlib.py`, `numpy.py`, or `scipy.py`.
 
+## An installed release is not upgraded
+
+A plain `pip install WaLSAlib` may keep an already installed version. To request the latest release, run:
+
+```bash
+pip install --upgrade WaLSAlib
+pip check
+```
+
+Verify the installed version and import path using the commands above. Replacing an editable installation changes which checkout is imported; use a separate environment if you need to retain that development installation.
+
 ## pip reports that the directory is not installable
 
 `pip install '.[walsatools]'` installs the package in the current directory. Run it from the WaLSAlib repository root, which contains `pyproject.toml`. The example paths are also relative to that root. Follow the [complete notebook setup](installation.md#run-the-repository-examples).

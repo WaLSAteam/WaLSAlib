@@ -36,10 +36,10 @@ test = ["pytest>=8"]
 build = ["build>=1.2", "twine>=6", "setuptools>=77", "wheel", "tomli>=2; python_version < '3.11'"]
 
 [project.urls]
-Homepage = "https://walsa.team"
+Homepage = "https://WaLSA.team/"
 Repository = "https://github.com/WaLSAteam/WaLSAlib"
 Issues = "https://github.com/WaLSAteam/WaLSAlib/issues"
-Documentation = "https://github.com/WaLSAteam/WaLSAlib#readme"
+Documentation = "https://lib.WaLSA.tools/"
 
 [tool.setuptools]
 package-dir = {"" = ".", "WaLSAlib" = "src/WaLSAlib"}

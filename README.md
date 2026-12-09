@@ -7,7 +7,7 @@
 # WaLSAlib &ndash; WaLSA Library of Auxiliary Routines
 <p align="left">
     <a href="#"><img src="https://img.shields.io/badge/WaLSAlib-v1.1.1-0066cc"></a>
-    <a href="https://WaLSA.team" target="_blank"><img src="https://img.shields.io/badge/powered%20by-WaLSA%20Team-000d1a"></a>
+    <a href="https://WaLSA.team/" target="_blank"><img src="https://img.shields.io/badge/powered%20by-WaLSA%20Team-000d1a"></a>
     <a href="#"><img src="https://img.shields.io/badge/license-Apache%202.0%20%2B%20GPLv3-green"></a>
     <a href="https://doi.org/10.5281/zenodo.23043078"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23043078-blue.svg" alt="DOI"></a>
     <a href="https://pypi.org/project/WaLSAlib/"><img src="https://img.shields.io/pypi/v/WaLSAlib.svg?v=1" alt="PyPI Latest Release"></a>
@@ -77,13 +77,15 @@ pip install -e '.[test,build]'
 
 The base installation includes LineFit, SoFT tracking, and classical SoFTg segmentation.
 
+Documentation and API guides are available at [https://lib.WaLSA.tools/](https://lib.WaLSA.tools/).
+
 ## Quick start
 
 ```python
 from WaLSAlib import LineFit, SoFT, SoFTg
 ```
 
-The three public names accept any capitalization, for example:
+The three public names accept any capitalisation, for example:
 
 ```python
 from WaLSAlib import Linefit, soft, softg
@@ -130,6 +132,7 @@ granules, seeds, skeleton = SoFTg.segment_solar_granules(
 The UNet++ workflows use user-supplied training data and model checkpoints. Install the `softg` extra to access `SoFTg.model`, `SoFTg.predict`, and `SoFTg.train`:
 
 ```bash
+pip install 'WaLSAlib[softg]'
 python -m WaLSAlib._vendor.softg.train --help
 python -m WaLSAlib._vendor.softg.predict --help
 ```
@@ -148,6 +151,6 @@ Please cite this paper when using WaLSAlib or LineFit in research. The software 
 
 For analyses using SoFT, also cite [Berretti et al. (2025)](https://doi.org/10.1051/0004-6361/202452665). For SoFTg, cite Berretti et al. (2026); see the [upstream project](https://github.com/mib-unitn/SoFTg) for bibliographic details.
 
-## License
+## Licence
 
-WaLSAlib code is licensed under Apache-2.0 (see LICENSE). SoFT and SoFTg are licensed under GPLv3. **The combined distribution must be redistributed in compliance with GPLv3**, while retaining the Apache notices for the native code. The SPDX expression `Apache-2.0 AND GPL-3.0-only` records both sets of obligations; it is not a choice of licenses. See [THIRD_PARTY_NOTICES.md](https://github.com/WaLSAteam/WaLSAlib/blob/main/THIRD_PARTY_NOTICES.md) for provenance and adaptation details.
+WaLSAlib code is licensed under Apache-2.0 (see LICENSE). SoFT and SoFTg are licensed under GPLv3. **The combined distribution must be redistributed in compliance with GPLv3**, while retaining the Apache notices for the native code. The SPDX expression `Apache-2.0 AND GPL-3.0-only` records both sets of obligations; it is not a choice of licences. See [THIRD_PARTY_NOTICES.md](https://github.com/WaLSAteam/WaLSAlib/blob/main/THIRD_PARTY_NOTICES.md) for provenance and adaptation details.

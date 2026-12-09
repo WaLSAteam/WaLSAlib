@@ -1,4 +1,4 @@
-# License and Credits
+# Licence and Credits
 
 ## WaLSAlib
 
@@ -6,7 +6,7 @@ Native WaLSAlib source, including LineFit, is provided under the **Apache Licens
 
 The repository’s [third-party notices](https://github.com/WaLSAteam/WaLSAlib/blob/main/THIRD_PARTY_NOTICES.md) describe attribution, source snapshots, and runtime adaptations. Retain the applicable notices and corresponding source when redistributing the combined package as described there.
 
-### Native-code license
+### Native-code licence
 
 ??? note "Apache License, Version 2.0 — repository text"
 
@@ -14,10 +14,10 @@ The repository’s [third-party notices](https://github.com/WaLSAteam/WaLSAlib/b
 
 ### Bundled components
 
-- [SoFT source and license](https://github.com/WaLSAteam/WaLSAlib/tree/main/vendor/SoFT)
-- [SoFTg source and license](https://github.com/WaLSAteam/WaLSAlib/tree/main/vendor/SoFTg)
+- [SoFT source and licence](https://github.com/WaLSAteam/WaLSAlib/tree/main/vendor/SoFT)
+- [SoFTg source and licence](https://github.com/WaLSAteam/WaLSAlib/tree/main/vendor/SoFTg)
 
-Dependency packages, observational datasets, and user-supplied weights retain their own licenses. Follow the notebook-specific notices before reusing publication figures.
+Dependency packages, observational datasets, and user-supplied weights retain their own licences. Follow the notebook-specific notices before reusing publication figures.
 
 ---
 
@@ -25,11 +25,11 @@ Dependency packages, observational datasets, and user-supplied weights retain th
 
 This documentation is generated with [MkDocs](https://www.mkdocs.org) from Markdown sources. Its site design reuses the customised [Material for MkDocs](https://github.com/squidfunk/mkdocs-material) theme from [WaLSAtools](https://github.com/WaLSAteam/WaLSAtools).
 
-MkDocs is developed by Tom Christie and contributors. Material for MkDocs is developed by Martin Donath and contributors. Their original notices are retained in the bundled theme and the documentation tooling licenses.
+MkDocs is developed by Tom Christie and contributors. Material for MkDocs is developed by Martin Donath and contributors. Their original notices are retained in the bundled theme and the documentation tooling licences.
 
-The WaLSAlib logo is the library’s existing artwork. The LineFit worked-example images and source are extracted from the repository notebooks, and the SoFT example is attributed to its upstream authors.
+The WaLSAlib logo identifies the library. The LineFit worked-example images and source are extracted from the repository notebooks, and the SoFT example is attributed to its upstream authors.
 
-??? note "Material for MkDocs — retained license notice"
+??? note "Material for MkDocs — retained licence notice"
 
     {{ material_license }}
 
