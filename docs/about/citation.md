@@ -16,7 +16,7 @@ For analyses using SoFT, also cite **Berretti et al. (2025)**, *Astronomy & Astr
 
 ### SoFTg
 
-The SoFTg authors cite **Berretti et al. (2026)**. Full publication details will be added when available; see the [SoFTg repository](https://github.com/mib-unitn/SoFTg) for updates.
+The SoFTg authors cite **Berretti et al. (2026)**. Consult the [SoFTg repository](https://github.com/mib-unitn/SoFTg) for the corresponding publication details and citation instructions.
 
 ## WaLSAtools
 

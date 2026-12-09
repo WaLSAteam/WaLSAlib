@@ -20,6 +20,8 @@ Run notebooks from this example directory so relative `Files/`, `Figures/`, and 
 
 The figure notebooks use `WaLSAtools` for plotting helpers and wavelet analysis. Their CMYK PDF export calls `WaLSA_save_pdf`, which uses the external **Ghostscript** executable (`gs`) for CMYK conversion when available and otherwise retains an RGB PDF. The final movie cell in `Generate_synthetic_data.ipynb` uses Matplotlib’s `FFMpegWriter` and requires **FFmpeg**; that cell is separate from generating the FITS testbed.
 
+The supplementary `PoP_CNN_emulator.ipynb` also requires PyTorch (`pip install torch`). Its cached products are used by `Figures_S2_S3.ipynb`; inspect their configurations and data dependencies before running them.
+
 ## Follow the workflow
 
 | Notebook | Purpose and dependencies |

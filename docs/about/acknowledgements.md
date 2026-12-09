@@ -1,6 +1,6 @@
 # Acknowledgements
 
-We acknowledge all individuals who have contributed to **WaLSAlib**, and the third parties whose work is incorporated into the library. WaLSAlib grows from collaborative scientific discussions within the [**WaLSA Team**](https://WaLSA.team).
+We acknowledge all individuals who have contributed to **WaLSAlib**, and the third parties whose work is incorporated into the library. WaLSAlib grows from collaborative scientific discussions within the [**WaLSA Team**](https://WaLSA.team/).
 
 Please help correct omissions or inaccuracies through an [issue or pull request](https://github.com/WaLSAteam/WaLSAlib).
 
@@ -8,7 +8,7 @@ Please help correct omissions or inaccuracies through an [issue or pull request]
 
 ## Related Work and Support
 
-WaLSAlib and its LineFit module are introduced in [Jafarzadeh et al. (2026), *Frontiers in Astronomy and Space Sciences*](https://doi.org/10.3389/fspas.2026.1843842). The library complements [WaLSAtools](https://WaLSA.tools), which provides wave and oscillation analysis.
+WaLSAlib and its LineFit module are introduced in [Jafarzadeh et al. (2026), *Frontiers in Astronomy and Space Sciences*](https://doi.org/10.3389/fspas.2026.1843842). The library complements [WaLSAtools](https://WaLSA.tools/), which provides wave and oscillation analysis.
 
 The original papers and repositories provide the author, collaboration, and funding acknowledgements for their respective methods. For bibliographic references and the software archive, see [Citation](citation.md).
 

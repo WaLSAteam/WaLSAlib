@@ -35,7 +35,7 @@ In addition, this folder includes a **proof-of-principle (PoP) hybrid accelerati
 - **`PoP_CNN_emulator.ipynb`**  
   Runs the proof-of-principle CNN emulator + hybrid fallback workflow (training on LineFit labels; truth used only for evaluation), and writes the cached outputs used for Supplementary figures and summary metrics.
 
-- **`FigureS1.ipynb`**  
+- **`Figures_S1.ipynb`**
   Generates the residual time series versus truth for the three representative lines shown in the main paper (Figure 4).
 
 - **`Figures_S2_S3.ipynb`**  
@@ -80,6 +80,6 @@ Figure PDFs accompany [Jafarzadeh et al. (2026)](https://www.frontiersin.org/jou
 
 ---
 
-### License
+### Licence
 
 Notebook code is distributed under Apache-2.0; see the repository-level `LICENSE` file. Follow the figure and data reuse notices in the notebooks and cite the accompanying article when using these examples.

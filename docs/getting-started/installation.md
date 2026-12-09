@@ -4,12 +4,12 @@ WaLSAlib requires **Python 3.10 or newer**. Python **3.12** is a practical start
 
 ## Create an environment
 
-Use a virtual environment to keep WaLSAlib and its dependencies together.
+Use a virtual environment to keep WaLSAlib and its dependencies together. These examples select Python 3.12 explicitly; install that interpreter or substitute the command for another supported version.
 
 === "macOS / Linux"
 
     ```bash
-    python3 -m venv .venv
+    python3.12 -m venv .venv
     source .venv/bin/activate
     pip install --upgrade pip
     ```

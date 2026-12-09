@@ -10,14 +10,14 @@ WaLSAlib/
 │   ├── linefit/                    # LineFit implementation
 │   ├── SoFT.py, SoFTg.py           # Public component namespaces
 │   └── _vendor/                    # Generated bundled runtime sources
-├── vendor/                        # Pinned upstream source snapshots and licenses
-├── examples/LineFit_Frontiers/     # Existing notebooks, testbed, and products
+├── vendor/                        # Pinned upstream source snapshots and licences
+├── examples/LineFit_Frontiers/     # Publication notebooks, testbed, and products
 ├── docs/                          # Markdown pages, theme, and example extracts
 ├── tests/release/                  # Interface, numerical, and distribution checks
 ├── tools/                         # Source-sync and release validation tools
 ├── pyproject.toml                 # Package metadata and dependencies
 ├── mkdocs.yml                     # Documentation configuration
-├── LICENSE                        # Native-code license
+├── LICENSE                        # Native-code licence
 └── THIRD_PARTY_NOTICES.md          # Bundled-component attribution and terms
 ```
 
@@ -41,19 +41,22 @@ Install relevant optional extras for the component being changed. Follow the rep
 
 ## Validation
 
+The build commands below use a POSIX shell (macOS, Linux, or Git Bash on Windows).
+
 ```bash
 python tools/sync_upstreams.py --check
 python -m pytest tests/release
-python -m build
-python -m twine check --strict dist/*
-python tools/check_dist.py dist
+release_dist=$(mktemp -d)
+python -m build --outdir "$release_dist"
+python -m twine check --strict "$release_dist"/*
+python tools/check_dist.py "$release_dist"
 ```
 
 Use a clean `dist/` directory when checking release artifacts. GPU and desktop workflows require checks on the target platform. Changes to package contents also require updates to the explicit package/module lists and source manifest.
 
 ## Editing Documents :material-file-document-edit:
 
-Documentation is written in Markdown and built with MkDocs, using the same bundled theme, stylesheets, fonts, and page layout as WaLSAtools. Edit page sources under `docs/` and preview changes locally before submitting them. Keep the shared visual styles intact; WaLSAlib’s adaptations are the logo, static Python indicator, homepage module cards, and content accents.
+Documentation is written in Markdown and built with MkDocs, using the same bundled theme, stylesheets, fonts, and page layout as WaLSAtools. Edit page sources under `docs/` and preview changes locally before submitting them. Use the shared theme and the WaLSAlib stylesheets for consistent page layouts.
 
 See [Building the documentation](documentation.md) for the local build commands and the source-derived API/reference process. Notebook examples retain their original code, saved outputs, and provenance.
 

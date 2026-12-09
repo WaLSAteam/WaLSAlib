@@ -6,7 +6,7 @@ site_author: WaLSA Team
 repo_name: WaLSAlib
 repo_url: https://github.com/WaLSAteam/WaLSAlib
 edit_uri: tree/main/docs/
-copyright: Copyright &copy; 2026 <a href="https://WaLSA.team" target="_blank">WaLSA
+copyright: Copyright &copy; 2026 <a href="https://WaLSA.team/" target="_blank">WaLSA
   Team</a>
 strict: true
 exclude_docs: '/theme/
@@ -87,7 +87,7 @@ nav:
   - Contribution: about/contributing.md
   - Development: about/development.md
   - Documentation website: about/documentation.md
-  - License and Credits: about/license.md
+  - Licence and Credits: about/license.md
   - Acknowledgements: about/acknowledgements.md
   - Citation: about/citation.md
   - Changelog: about/changelog.md
@@ -126,7 +126,7 @@ extra:
   favicon_version: walsa-6a2a7ae1
   social:
   - icon: fontawesome/solid/home
-    link: https://WaLSA.team
+    link: https://WaLSA.team/
   - icon: fontawesome/brands/github
     link: https://github.com/WaLSAteam
     name: GitHub

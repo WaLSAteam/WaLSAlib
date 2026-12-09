@@ -15,15 +15,18 @@ References: [PyPA publishing guide](https://packaging.python.org/en/latest/guide
 
 ## Build and validate
 
+The build commands below use a POSIX shell (macOS, Linux, or Git Bash on Windows).
+
 ```bash
-python -m venv .venv
+python3.12 -m venv .venv
 . .venv/bin/activate
 pip install '.[build,test,softg]'
 python tools/sync_upstreams.py --check
-python -m build
-python -m twine check --strict dist/*
-python tools/check_dist.py dist
-pip install --force-reinstall --no-deps dist/*.whl
+release_dist=$(mktemp -d)
+python -m build --outdir "$release_dist"
+python -m twine check --strict "$release_dist"/*
+python tools/check_dist.py "$release_dist"
+pip install --force-reinstall --no-deps "$release_dist"/*.whl
 python -m pytest tests/release
 ```
 
@@ -31,11 +34,11 @@ CI validates base installations on Python 3.10, 3.12, and 3.13 and ML integratio
 
 ## Release procedure
 
-1. Review the public API, numerical validation, dependencies, citations, licenses, and changelog. Set the package version in `pyproject.toml`.
+1. Review the public API, numerical validation, dependencies, citations, licences, and changelog. Set the package version in `pyproject.toml`. Finalise the matching changelog entry and remove its `Unreleased` label before creating the release tag.
 2. Merge all approved release changes, including package metadata, to `main`. Confirm its checks pass, then create a matching `v<version>` tag at that exact commit. The publishing workflow requires the tag to point to the current `main` commit.
-3. Open GitHub Actions and manually run **Publish reviewed release** on the version tag, selecting `testpypi`.
-4. Approve the TestPyPI environment job. Inspect the uploaded version, author name and email, dependencies, licenses, and distributions, then validate installation in a fresh environment. Install runtime dependencies separately from PyPI; install the TestPyPI wheel with `--no-deps --only-binary=:all:`.
-5. Run the workflow on the same tag with target `pypi`. After validation succeeds, approve the production environment job.
+3. Open GitHub Actions and manually run **Publish reviewed release** on the version tag, selecting `testpypi` for the rehearsal. TestPyPI is optional and separate from production PyPI; a successful TestPyPI upload does not publish to production.
+4. Approve the TestPyPI environment job. Inspect the uploaded version, author name and email, dependencies, licences, and distributions, then validate installation in a fresh environment. Install runtime dependencies separately from PyPI; install the TestPyPI wheel with `--no-deps --only-binary=:all:`.
+5. Keep `main` at the tagged commit until both publishing runs are complete. Run the workflow on the same tag with target `pypi`. After validation succeeds, approve the production environment job.
 6. Verify installation of the exact published version and the public imports from an empty directory. Create the GitHub release notes and check archive and citation metadata.
 
 The workflow accepts version tags matching `pyproject.toml`. It builds and validates artifacts before uploading the wheel and source distribution together. Published versions are immutable; use a new version and tag for a subsequent release.

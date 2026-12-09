@@ -1,6 +1,6 @@
 # Contributing
 
-Discuss new methods or modules in a GitHub issue before submitting a pull request. Include documentation, dependencies, license information, citation details, and numerical and interface tests appropriate to the method.
+Discuss new methods or modules in a GitHub issue before submitting a pull request. Include documentation, dependencies, licence information, citation details, and numerical and interface tests appropriate to the method.
 
 ## Development environment
 
@@ -14,12 +14,15 @@ Install the `softg` extra for ML development and validation.
 
 ## Validation
 
+The build commands below use a POSIX shell (macOS, Linux, or Git Bash on Windows).
+
 ```bash
 python tools/sync_upstreams.py --check
 python -m pytest tests/release
-python -m build
-python -m twine check --strict dist/*
-python tools/check_dist.py dist
+release_dist=$(mktemp -d)
+python -m build --outdir "$release_dist"
+python -m twine check --strict "$release_dist"/*
+python tools/check_dist.py "$release_dist"
 ```
 
 Document API changes, scientific assumptions, and compatibility requirements. Include reproducible examples or reference results for numerical changes.

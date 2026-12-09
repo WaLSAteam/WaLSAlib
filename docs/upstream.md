@@ -4,12 +4,12 @@ WaLSAlib bundles selected sources from [SoFT](https://github.com/mib-unitn/SoFT)
 
 ## Source layout
 
-- `vendor/SoFT` and `vendor/SoFTg` contain the upstream source snapshots, licenses, and dependency declarations.
+- `vendor/SoFT` and `vendor/SoFTg` contain the upstream source snapshots, licences, and dependency declarations.
 - `vendor/upstream-lock.json` records repository URLs, branches, commit IDs, selected paths, and SHA-256 hashes.
 - `src/WaLSAlib/_vendor` contains the generated runtime packages.
 - `WaLSAlib.SoFT` and `WaLSAlib.SoFTg` provide the public interfaces.
 
-Package-relative imports isolate the bundled components from global module names such as `soft`, `utils`, `dataset`, and `model`. See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for licenses and runtime adaptations.
+Package-relative imports isolate the bundled components from global module names such as `soft`, `utils`, `dataset`, and `model`. See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for licences and runtime adaptations.
 
 ## Updating sources
 
@@ -19,7 +19,7 @@ python tools/sync_upstreams.py --update  # retrieve upstream sources and update 
 python tools/sync_upstreams.py           # regenerate runtime sources offline
 ```
 
-The update command reads selected Git blobs into temporary repositories. Changes to licenses or import layouts require maintainer review. For new upstream files or dependencies, update the lock, adapters, dependency declarations, package lists, and source manifest.
+The update command inspects the full upstream file trees and history, then retrieves the selected source blobs into temporary repositories. Changes to licences or import layouts require maintainer review. For new upstream files or dependencies, update the lock, adapters, dependency declarations, package lists, and source manifest.
 
 The `upstream-sync.yml` workflow runs weekly or by manual dispatch. It reports all upstream file changes before validating candidate sources and distributions. Validated routine updates open or update a pull request from `upstream-sync`; blocked changes produce a review issue without advancing source pins. Merging requires maintainer review. This branch is reserved for generated updates.
 
@@ -33,7 +33,7 @@ Evaluate algorithm updates against reference observations and instrument-specifi
 
 ## Additional components
 
-Each component requires source provenance, license and dependency information, public interfaces, documentation, and tests. Imported components also need pinned source files and reproducible package adaptations. Add distribution entries to the package/module lists, source manifest, and artifact checks.
+Each component requires source provenance, licence and dependency information, public interfaces, documentation, and tests. Imported components also need pinned source files and reproducible package adaptations. Add distribution entries to the package/module lists, source manifest, and artifact checks.
 
 ## Complete upstream change reports
 
@@ -43,10 +43,10 @@ Each run produces `report.json` and `report.md`, including:
 
 - Before/after commit IDs, comparison links, commit counts, and complete tracked-file inventories with object IDs and file modes.
 - Added, modified, deleted, renamed, and type-changed paths, marked as bundled or outside the selected bundle.
-- Dependency, license, packaging, and workflow declarations; Python public signatures and import changes where static inspection is possible.
+- Dependency, licence, packaging, and workflow declarations; Python public signatures and import changes where static inspection is possible.
 - Change-size thresholds, divergent histories, missing bundled files, inspection errors, and validation status.
 
-Text change statistics cover recognized source and declaration formats. Other paths are inventoried and reported without computing line statistics. Partial Git fetching reduces transfers, although rename detection can require additional blobs. Python interface inspection is static; dynamically generated interfaces and scientific behavior still require maintainer review. No upstream module is imported during inspection.
+Text change statistics cover recognised source and declaration formats. Other paths are inventoried and reported without computing line statistics. Partial Git fetching reduces transfers, although rename detection can require additional blobs. Python interface inspection is static; dynamically generated interfaces and scientific behaviour still require maintainer review. No upstream module is imported during inspection.
 
 Reports appear in the Actions run summary and the `upstream-review` artifact, retained for 90 days. Reports longer than the GitHub summary/PR limit are abbreviated there; the artifact contains the complete report and inventories. Reports are retained even when adapters, source retrieval, packaging, or tests fail. A validated routine update includes the report in its proposed PR.
 
@@ -54,7 +54,7 @@ Structural changes, declarations, changed Python interfaces/imports, incomplete 
 
 ## Reviewing a blocked update
 
-Download the `upstream-review` artifact and inspect its report and upstream comparison. Decide whether new files belong in the distribution; update selected paths, adapters, dependencies, licenses, manifests, and tests as necessary. New files are never included merely because they appeared upstream.
+Download the `upstream-review` artifact and inspect its report and upstream comparison. Decide whether new files belong in the distribution; update selected paths, adapters, dependencies, licences, manifests, and tests as necessary. New files are never included merely because they appeared upstream.
 
 After reviewing the listed changes, prepare the candidate locally:
 
@@ -68,7 +68,7 @@ python -m pytest tests/release
 
 ## Configuring additional repositories
 
-The report iterates every component in the lock file and does not depend on SoFT/SoFTg names. Each component supplies `repository`, `ref`, `commit`, `files`, and `sha256`. Bundling a new component additionally requires its own runtime mapping, public interface, license review, package lists, and tests; an unknown component is not silently assigned another component's runtime namespace.
+The report iterates every component in the lock file and does not depend on SoFT/SoFTg names. Each component supplies `repository`, `ref`, `commit`, `files`, and `sha256`. Bundling a new component additionally requires its own runtime mapping, public interface, licence review, package lists, and tests; an unknown component is not silently assigned another component's runtime namespace.
 
 Optional per-component `review_policy` settings customize review thresholds and repository-specific declarations:
 

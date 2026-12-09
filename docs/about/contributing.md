@@ -54,7 +54,7 @@ We strive to provide not only reliable and user-friendly tools but also comprehe
   [5]: https://github.com/WaLSAteam/WaLSAlib/issues/new
   [6]: https://github.com/WaLSAteam/WaLSAlib/issues
   [7]: development.md
-  [8]: https://WaLSA.team
+  [8]: https://WaLSA.team/
   [9]: https://github.com/WaLSAteam/WaLSAlib/pulls
   [10]: https://git-scm.com
   [11]: https://github.com/WaLSAteam/WaLSAlib

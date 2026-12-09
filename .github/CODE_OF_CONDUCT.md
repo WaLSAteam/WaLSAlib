@@ -10,7 +10,7 @@ Examples of behaviour that contributes to a positive environment:
 - Demonstrating empathy and kindness toward other people
 - Being respectful of differing opinions, viewpoints, and experiences
 - Giving and gracefully accepting constructive feedback
-- Accepting responsibility and apologizing to those affected by our mistakes, and learning from the experience
+- Accepting responsibility and apologising to those affected by our mistakes, and learning from the experience
 - Focusing on what is best not just for us as individuals, but for the overall community
 
 Examples of unacceptable behaviour:
@@ -25,7 +25,7 @@ Project maintainers are responsible for clarifying and enforcing our standards o
 Project maintainers have the right and responsibility to remove, edit, or reject comments, commits, code, document edits, issues, and other contributions that are not aligned to this Code of Conduct, and will communicate reasons for moderation decisions when appropriate.
 
 ## Reporting Issues
-Instances of abusive, harassing, or otherwise unacceptable behaviour may be reported to the project team at [WaLSAlib@WaLSA.team]. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behaviour may be reported to the project team at [WaLSAlib@WaLSA.team](mailto:WaLSAlib@WaLSA.team). All complaints will be reviewed and investigated promptly and fairly.
 
 ## Attribution
 This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 2.1, available at https://www.contributor-covenant.org/version/2/1/code_of_conduct/.
