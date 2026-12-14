@@ -93,6 +93,3 @@ body[data-md-color-primary] {
   color:#161b22!important;
 }
 .md-nav--primary .md-nav__title .md-logo { color:#161b22; }
-
-/* Preserve the shared footer’s appearance against the white homepage. */
-.wl-home-footer { background:#000d1a; }
