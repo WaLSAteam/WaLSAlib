@@ -1,0 +1,63 @@
+{
+  "Synthetic_boundaries.ipynb": {
+    "notebook_sha256": "f788c2968365dc9c54fcda45ec1b68170bc2cc50b83ef31a44ecbe9f5987ad1f",
+    "source": "pore-synthetic.ipynb",
+    "source_sha256": "f788c2968365dc9c54fcda45ec1b68170bc2cc50b83ef31a44ecbe9f5987ad1f",
+    "images": {
+      "pore-synthetic-1.png": "5942bb64088165248cda20483a6d045ae3eece8e48b9ffbb7869e916281b8f5e",
+      "pore-synthetic-2.png": "5be49d196212a7a154e13a99e96db7d2e37a065d01a022132b86b94a793ae3f3",
+      "pore-synthetic-3.png": "ff079b74d803a54b5421d6ea2c615abe14e4b49190d82e687385e2dd255042e2"
+    },
+    "data_sha256": {
+      "examples/ConvexHull_SolarPore/data/provenance.json": "1972f4e8bb42c233ea0e7cd412fd9105f7680026bb4ff4d240f00751cfa6d96b",
+      "examples/ConvexHull_SolarPore/data/Gband_0864_reference_boundary.csv": "1f261c34c0497947009f10e57e898a22d9c876834cdc63084e478a4e7d597b2e",
+      "examples/ConvexHull_SolarPore/data/README.md": "3a56df61db0843926b53f0bfa2e863d032da41517a7968bf72c5d55dd3079513",
+      "examples/ConvexHull_SolarPore/data/observed_frames.npz": "088e5082ca0ee53fae61002d4a38eeb3761dc11ac0989b42261642eebec1de28",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/convex_mask.png": "4b5835e2089dcd105887bf5a42df8e269d20e90d705171aa0a9dc0acaf93fbe1",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/provenance.json": "0a0b76c1bea3c560d1e1edb19f72135b9265e3241e31abc95dd669ea7713138d",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/reference.npz": "dc58f2e603915ae004371be03ac2350443b7f54af000adb84e396ef0588c5486",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/README.md": "6bc60279624dba014b1f880069e45b11af12661210aeeadb147ac4905ac2b02b",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/original_mask.png": "befbca06734df513bc8265520c9758e303cbbd315e1b7e4a08a3c29093553840"
+    }
+  },
+  "Observed_pore_frames.ipynb": {
+    "notebook_sha256": "17c7fb5cace310a8aae023b81699bcdbb1cbeb915110a0aa20e38b5e2733f094",
+    "source": "pore-observed.ipynb",
+    "source_sha256": "17c7fb5cace310a8aae023b81699bcdbb1cbeb915110a0aa20e38b5e2733f094",
+    "images": {
+      "pore-observed-1.png": "b254319b21b6dbc238538a3cdbdde6fa92488a8563558ddca6135087f88969b5"
+    },
+    "data_sha256": {
+      "examples/ConvexHull_SolarPore/data/provenance.json": "1972f4e8bb42c233ea0e7cd412fd9105f7680026bb4ff4d240f00751cfa6d96b",
+      "examples/ConvexHull_SolarPore/data/Gband_0864_reference_boundary.csv": "1f261c34c0497947009f10e57e898a22d9c876834cdc63084e478a4e7d597b2e",
+      "examples/ConvexHull_SolarPore/data/README.md": "3a56df61db0843926b53f0bfa2e863d032da41517a7968bf72c5d55dd3079513",
+      "examples/ConvexHull_SolarPore/data/observed_frames.npz": "088e5082ca0ee53fae61002d4a38eeb3761dc11ac0989b42261642eebec1de28",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/convex_mask.png": "4b5835e2089dcd105887bf5a42df8e269d20e90d705171aa0a9dc0acaf93fbe1",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/provenance.json": "0a0b76c1bea3c560d1e1edb19f72135b9265e3241e31abc95dd669ea7713138d",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/reference.npz": "dc58f2e603915ae004371be03ac2350443b7f54af000adb84e396ef0588c5486",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/README.md": "6bc60279624dba014b1f880069e45b11af12661210aeeadb147ac4905ac2b02b",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/original_mask.png": "befbca06734df513bc8265520c9758e303cbbd315e1b7e4a08a3c29093553840"
+    }
+  },
+  "Figure2_Gband_eigenfunctions.ipynb": {
+    "notebook_sha256": "e670d6533cb65478c2d282b4c2a39ec6134cb2fbb37d829b613f2ad78f029a05",
+    "source": "pore-eigenfunctions.ipynb",
+    "source_sha256": "e670d6533cb65478c2d282b4c2a39ec6134cb2fbb37d829b613f2ad78f029a05",
+    "images": {
+      "pore-eigenfunctions-1.png": "4456cf38e18600a23e9d6d888f945a1771ea9a2e7ad11483774eab3f8468134f",
+      "pore-eigenfunctions-2.png": "35035ca146ada49bd3159fbdae09e756d5329d3aed6a79d68de434f9d039498f",
+      "pore-eigenfunctions-3.png": "a45b40effbf6fb7aecd70eb3c7817376603b3fedafc5b2c2333795d8d8565392"
+    },
+    "data_sha256": {
+      "examples/ConvexHull_SolarPore/data/provenance.json": "1972f4e8bb42c233ea0e7cd412fd9105f7680026bb4ff4d240f00751cfa6d96b",
+      "examples/ConvexHull_SolarPore/data/Gband_0864_reference_boundary.csv": "1f261c34c0497947009f10e57e898a22d9c876834cdc63084e478a4e7d597b2e",
+      "examples/ConvexHull_SolarPore/data/README.md": "3a56df61db0843926b53f0bfa2e863d032da41517a7968bf72c5d55dd3079513",
+      "examples/ConvexHull_SolarPore/data/observed_frames.npz": "088e5082ca0ee53fae61002d4a38eeb3761dc11ac0989b42261642eebec1de28",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/convex_mask.png": "4b5835e2089dcd105887bf5a42df8e269d20e90d705171aa0a9dc0acaf93fbe1",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/provenance.json": "0a0b76c1bea3c560d1e1edb19f72135b9265e3241e31abc95dd669ea7713138d",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/reference.npz": "dc58f2e603915ae004371be03ac2350443b7f54af000adb84e396ef0588c5486",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/README.md": "6bc60279624dba014b1f880069e45b11af12661210aeeadb147ac4905ac2b02b",
+      "examples/ConvexHull_SolarPore/data/Figure2_Gband/original_mask.png": "befbca06734df513bc8265520c9758e303cbbd315e1b7e4a08a3c29093553840"
+    }
+  }
+}

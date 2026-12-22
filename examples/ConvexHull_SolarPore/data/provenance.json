@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "data_origin": "Single-frame excerpts from the supplied solar-pore imaging sequence",
+  "pixel_scale_arcsec": 0.115,
+  "native_cadence_s": 2.11,
+  "axis_order": "image[y,x]",
+  "frames": [
+    {
+      "key": "Gband_0592",
+      "source_file": "pore_Gband.fits",
+      "frame_zero_based": 592,
+      "elapsed_s": 1249.12,
+      "shape": [
+        139,
+        145
+      ],
+      "intensity_units": "source intensity units",
+      "array_sha256": "cc43c6dc6ae94d6a6619c40ddb69248e21324b1e2ee3805479a1f226cb4be0f5"
+    },
+    {
+      "key": "Gband_0864",
+      "source_file": "pore_Gband.fits",
+      "frame_zero_based": 864,
+      "elapsed_s": 1823.04,
+      "shape": [
+        139,
+        145
+      ],
+      "intensity_units": "source intensity units",
+      "array_sha256": "62b8a16a307d366f3d98148ba056b48f1ecbdf5267969febcefc4194c222d3ad",
+      "accepted_native_mask_sha256": "6b719244d7f3544a3dc0e43bccc14235aef558c775f65f53dfcba73687c7b315",
+      "independent_native_mask_sha256": "d59f1eb6607d2da8c56fd205be7b27ff96a56966270a578774d20069786c74bf"
+    },
+    {
+      "key": "CaK_0864",
+      "source_file": "pore_CaK.fits",
+      "frame_zero_based": 864,
+      "elapsed_s": 1823.04,
+      "shape": [
+        139,
+        145
+      ],
+      "intensity_units": "source intensity units",
+      "array_sha256": "b583674a85ceb920eb9ddb58e1df30056f2c895822b48690b28724db478cb427"
+    }
+  ],
+  "archive_sha256": "088e5082ca0ee53fae61002d4a38eeb3761dc11ac0989b42261642eebec1de28",
+  "reference_boundary": {
+    "file": "Gband_0864_reference_boundary.csv",
+    "origin": "Independent image-defined G-band frame 864 contour",
+    "scikit_image_version": "0.25.1",
+    "sha256": "1f261c34c0497947009f10e57e898a22d9c876834cdc63084e478a4e7d597b2e"
+  }
+}

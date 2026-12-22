@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "bandpass": "G-band",
+  "frame_zero_based": 864,
+  "reference": "G-band Figure 2 and Table 1 pore-domain calculation, Duckenfield et al. (2027, in prep.)",
+  "native_sampling_arcsec": 0.115,
+  "operator": "-Laplacian-mass^2",
+  "mass": 0.5,
+  "grid_spacing": 0.002,
+  "normalisation_scale": 571,
+  "included_files_sha256": {
+    "convex_mask.png": "4b5835e2089dcd105887bf5a42df8e269d20e90d705171aa0a9dc0acaf93fbe1",
+    "reference.npz": "dc58f2e603915ae004371be03ac2350443b7f54af000adb84e396ef0588c5486",
+    "original_mask.png": "befbca06734df513bc8265520c9758e303cbbd315e1b7e4a08a3c29093553840"
+  },
+  "coordinate_convention": "Normalised solver (x,y) axes and boundary coordinates; native image coordinates are supplied separately.",
+  "preprocessing": "Masks sampled at twice native resolution, resized by a factor of three and rotated once counterclockwise before outer-pixel boundary tracing. The boundary coordinates and grid axes use this discretisation.",
+  "mode_source": "Archived fields on the original-domain comparison grid."
+}

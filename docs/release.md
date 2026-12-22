@@ -34,7 +34,7 @@ CI validates base installations on Python 3.10, 3.12, and 3.13 and ML integratio
 
 ## Release procedure
 
-1. Review the public API, numerical validation, dependencies, citations, licences, and changelog. Set the package version in `pyproject.toml`. Finalise the matching changelog entry and remove its `Unreleased` label before creating the release tag.
+1. Review the public API, numerical validation, dependencies, citations, licences, and changelog. Set the package version in `pyproject.toml`. Ensure the first changelog heading and README version badge match the package version before creating the release tag.
 2. Merge all approved release changes, including package metadata, to `main`. Confirm its checks pass, then create a matching `v<version>` tag at that exact commit. The publishing workflow requires the tag to point to the current `main` commit.
 3. Open GitHub Actions and manually run **Publish reviewed release** on the version tag, selecting `testpypi` for the rehearsal. TestPyPI is optional and separate from production PyPI; a successful TestPyPI upload does not publish to production.
 4. Approve the TestPyPI environment job. Inspect the uploaded version, author name and email, dependencies, licences, and distributions, then validate installation in a fresh environment. Install runtime dependencies separately from PyPI; install the TestPyPI wheel with `--no-deps --only-binary=:all:`.

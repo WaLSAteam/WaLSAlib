@@ -10,7 +10,7 @@ Compare the wave-diagnostic products derived from the recovered velocity signals
 
 ## Running this example
 
-Follow the [environment and input setup](frontiers.md), then run this notebook from `examples/LineFit_Frontiers/`. Review its configuration and output paths first.
+Follow the [environment and input setup](frontiers.md), then open this notebook in VS Code, JupyterLab or another notebook editor and run it from `examples/LineFit_Frontiers/`. Review its configuration and output paths first.
 
 ??? note "Notebook notices"
 
@@ -22,4 +22,4 @@ Follow the [environment and input setup](frontiers.md), then run this notebook f
 
     {{ notebook:Figure5.ipynb }}
 
-[Notebook: `Figure5.ipynb`](https://github.com/WaLSAteam/WaLSAlib/blob/main/examples/LineFit_Frontiers/Figure5.ipynb) · [Download Python source](source/linefit-wave-diagnostics.py)
+[Notebook: `Figure5.ipynb`](https://github.com/WaLSAteam/WaLSAlib/blob/main/examples/LineFit_Frontiers/Figure5.ipynb) · [Download notebook](source/linefit-wave-diagnostics.ipynb)

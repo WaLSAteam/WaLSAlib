@@ -128,3 +128,11 @@ Thumbs.db
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Generated example products
+examples/BrightPoints/outputs/
+examples/ConvexHull_SolarPore/outputs/
+examples/SoFT/outputs/
+
+# Versioned documentation build
+/site-versions/

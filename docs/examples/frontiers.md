@@ -9,12 +9,20 @@ Activate your Python environment, then run the full sequence from a directory wh
 ```bash
 git clone https://github.com/WaLSAteam/WaLSAlib.git
 cd WaLSAlib
-pip install '.[walsatools]' jupyterlab
-cd examples/LineFit_Frontiers
-python -m jupyterlab
+pip install '.[walsatools]' ipykernel
 ```
 
 For an existing checkout, first change into its root folder (the folder containing `pyproject.toml`), then start at the `pip install` line.
+
+**VS Code:** open the repository folder and install the Python and Jupyter extensions. Open a notebook in `examples/LineFit_Frontiers/`, choose **Select Kernel → Python Environments**, then select the environment used for installation. Run cells in order or choose **Run All**. Other notebook editors can use the same environment.
+
+**JupyterLab:** from the repository root, run:
+
+```bash
+pip install jupyterlab
+cd examples/LineFit_Frontiers
+python -m jupyterlab
+```
 
 Run notebooks from this example directory so relative `Files/`, `Figures/`, and input paths resolve as intended. Read the notebook's configuration cell before execution; repeated runs can replace generated outputs.
 
@@ -49,6 +57,6 @@ The notebook code identifies the extensions it uses. Preserve nm, km/s, and seco
 
 ## Figure reuse and attribution
 
-Notebook links and Python source are provided under **Source Code** on each example page. Run the notebooks in their original cell order.
+Notebook links and downloads are provided under **Source Code** on each example page. Run the notebooks in their original cell order.
 
 Read the notebook-specific notices before reusing published or derivative figures. Cite the paper and the exact software version in resulting work; see [citation](../about/citation.md).

@@ -6,7 +6,7 @@
 
 # WaLSAlib &ndash; WaLSA Library of Auxiliary Routines
 <p align="left">
-    <a href="#"><img src="https://img.shields.io/badge/WaLSAlib-v1.1.1-0066cc"></a>
+    <a href="#"><img src="https://img.shields.io/badge/WaLSAlib-v2.0.0-0066cc"></a>
     <a href="https://WaLSA.team/" target="_blank"><img src="https://img.shields.io/badge/powered%20by-WaLSA%20Team-000d1a"></a>
     <a href="#"><img src="https://img.shields.io/badge/license-Apache%202.0%20%2B%20GPLv3-green"></a>
     <a href="https://doi.org/10.5281/zenodo.23043078"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23043078-blue.svg" alt="DOI"></a>
@@ -32,15 +32,19 @@ Many routines in WaLSAlib are motivated by (and initially developed for) **Solar
 ## Included modules
 
 - **LineFit**: adaptive multi-line spectral fitting, line-core intensities, and LOS velocities.
-- **SoFT**: solar feature detection, association, and tabulation, maintained independently at [mib-unitn/SoFT](https://github.com/mib-unitn/SoFT).
+- **SoFT**: solar (magnetic) feature detection, association, and tabulation, maintained independently at [mib-unitn/SoFT](https://github.com/mib-unitn/SoFT).
 - **SoFTg**: classical granule segmentation and lightweight UNet++ training/inference pipelines for custom datasets, maintained independently at [mib-unitn/SoFTg](https://github.com/mib-unitn/SoFTg).
-  
+- **BrightPoints**: compact bright-point identification, conservative tracking, cross-diagnostic association and photometry; see the [module guide](https://lib.WaLSA.tools/modules/brightpoints/).
+- **PoreBoundary**: intensity-threshold boundaries, frame-adaptive active contours and radial boundary signals; see the [guide](https://lib.WaLSA.tools/pore_boundary/).
+- **ConvexHull**: threshold-defined boundaries, convex geometry and modal comparisons; see the [guide](https://lib.WaLSA.tools/convex_hull/).
+- **Python eigenfunctions**: sparse Dirichlet domain eigenfunctions and original/convex comparisons through `ConvexHull`; see the [guide](https://lib.WaLSA.tools/eigenfunctions/).
+
 Additional routines and modules will be added in future releases.
 
 SoFT and SoFTg are bundled with WaLSAlib. See [upstream components](https://github.com/WaLSAteam/WaLSAlib/blob/main/docs/upstream.md) for source versions and maintenance instructions.
 
 ## Relationship to WaLSAtools
-- **WaLSAlib**: spectral fitting, magnetic feature tracking, and granule segmentation
+- **WaLSAlib**: spectral fitting, intensity and magnetic feature tracking, granule segmentation, boundary geometry and geometric eigenfunctions
 - **WaLSAtools**: wave and oscillation analysis methods (FFT/Welch, wavelets, cross-spectra, significance, etc.)
 
 ## **Documentation**
@@ -75,23 +79,32 @@ pip install .
 pip install -e '.[test,build]'
 ```
 
-The base installation includes LineFit, SoFT tracking, and classical SoFTg segmentation.
+A standard installation includes LineFit, SoFT, SoFTg, BrightPoints, PoreBoundary and ConvexHull with their analysis dependencies. SoFTg neural-network workflows use the optional `softg` extra.
 
 Documentation and API guides are available at [https://lib.WaLSA.tools/](https://lib.WaLSA.tools/).
 
 ## Quick start
 
 ```python
-from WaLSAlib import LineFit, SoFT, SoFTg
+from WaLSAlib import LineFit, SoFT, SoFTg, BrightPoints, PoreBoundary, ConvexHull
 ```
 
-The three public names accept any capitalisation, for example:
+The public names accept any capitalisation, for example:
 
 ```python
 from WaLSAlib import Linefit, soft, softg
 ```
 
 These aliases refer to the same fitting function and tracking namespaces. The package name is `WaLSAlib`; dotted submodule imports and function argument names follow their documented spelling.
+
+### Interactive calling guide
+
+```python
+from WaLSAlib import guide
+guide()
+```
+
+Choose a module and task to see calling examples, inputs, defaults and outputs. Terminal menus work with the standard installation; notebook dropdowns use `pip install 'WaLSAlib[guide]'`. See the [interactive guide](https://lib.WaLSA.tools/getting-started/interactive-guide/).
 
 ### Spectral line fitting
 
@@ -136,6 +149,45 @@ pip install 'WaLSAlib[softg]'
 python -m WaLSAlib._vendor.softg.train --help
 python -m WaLSAlib._vendor.softg.predict --help
 ```
+
+### Bright-point tracking
+
+Import BrightPoints and analyse an intensity sequence:
+
+```python
+from WaLSAlib import BrightPoints
+
+result = BrightPoints.analyse(
+    intensity_cube, times_s=exposure_times_s, pixel_size_km=pixel_size_km
+)
+```
+
+Follow the [Sᴜɴʀɪꜱᴇ I example](https://lib.WaLSA.tools/examples/brightpoints-observation/), prepared by Luke Smith (QUB, MSc project), to measure a feature in three diagnostics. The notebook and its data excerpt are in `examples/BrightPoints/`.
+
+The [BrightPoints synthetic recovery notebook](https://lib.WaLSA.tools/examples/brightpoints-injection/) measures footprint recovery for a known source added to an observed solar background.
+
+### Pore-boundary identification
+
+```python
+from WaLSAlib import PoreBoundary
+
+config = PoreBoundary.BoundaryConfig(core_boxes=((40, 60, 35, 55),))
+frame = PoreBoundary.segment(image, config)
+boundary, mask = frame.boundary, frame.mask
+```
+
+Choose the target box from your image. For intensity-threshold contours, use `PoreBoundary.extract_boundary`. `PoreBoundary.radial_signal` converts boundary sequences into radius as a function of angle and time. See the [PoreBoundary guide](https://lib.WaLSA.tools/pore_boundary/) for both extraction methods and sequence analysis.
+
+### Convex geometry and eigenfunctions
+
+```python
+from WaLSAlib import ConvexHull
+
+hull = ConvexHull.get_convex_hull(boundary)
+comparison = ConvexHull.compare_eigenfunctions(boundary, n_modes=5)
+```
+
+The [pore examples](https://lib.WaLSA.tools/examples/pore-boundaries/) show boundary extraction, hull geometry and eigenfunction comparisons. See the [citation page](https://lib.WaLSA.tools/about/citation/) for method references.
 
 ## Contributing
 

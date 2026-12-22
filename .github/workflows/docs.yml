@@ -1,8 +1,15 @@
+# Developed by: WaLSA Team - Shahin Jafarzadeh et al.
+# Part of WaLSAlib: https://github.com/WaLSAteam/WaLSAlib
+# Licence: Apache License, Version 2.0.
+# SPDX-License-Identifier: Apache-2.0
+# https://www.apache.org/licenses/LICENSE-2.0
+
 name: Documentation
 
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -11,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: docs-${{ github.ref }}
+  group: docs-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
   cancel-in-progress: false
 
 jobs:
@@ -23,6 +30,8 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ startsWith(github.ref, 'refs/tags/') && 'main' || github.ref }}
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
@@ -31,16 +40,16 @@ jobs:
           cache-dependency-path: requirements-docs.txt
       - name: Install documentation dependencies
         run: python -m pip install -r requirements-docs.txt
-      - name: Build documentation and check example provenance
-        run: python -m mkdocs build --strict
+      - name: Build versioned documentation
+        run: python tools/build_versioned_docs.py --output site-versions
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
-          path: site
+          path: site-versions
 
   deploy:
     name: Publish documentation
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     needs: build
     runs-on: ubuntu-latest
     permissions:

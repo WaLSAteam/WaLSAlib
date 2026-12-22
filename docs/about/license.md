@@ -33,4 +33,4 @@ The WaLSAlib logo identifies the library. The LineFit worked-example images and 
 
     {{ material_license }}
 
-[Example provenance records](../examples/source/linefit-provenance.json) identify the original notebook files and extracted source/image hashes.
+Example provenance records identify notebook files, source extracts, saved figures and any companion data: [LineFit](../examples/source/linefit-provenance.json), [SoFT](../examples/source/soft-notebooks-provenance.json), [BrightPoints](../examples/source/brightpoints-provenance.json) and [pore boundaries/eigenfunctions](../examples/source/boundary-provenance.json).
