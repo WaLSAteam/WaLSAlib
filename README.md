@@ -49,7 +49,7 @@ SoFT and SoFTg are bundled with WaLSAlib. See [upstream components](https://gith
 
 ## **Documentation**
 
-<a href="https://lib.WaLSA.tools/" target="_blank"><img align="right" src="docs/images/misc/WaLSAlib_documentation_screenshot.png" alt="WaLSAlib Documentation" width="485" height="auto" /></a>
+<a href="https://lib.WaLSA.tools/" target="_blank"><img align="right" src="https://raw.githubusercontent.com/WaLSAteam/WaLSAlib/main/docs/images/misc/WaLSAlib_documentation_screenshot.png" alt="WaLSAlib Documentation" width="485" height="auto" /></a>
 
 Complete documentation, including installation guides, module descriptions, and worked examples, is available online:
 
