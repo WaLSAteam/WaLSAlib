@@ -13,6 +13,8 @@ WaLSAlib routines accept numerical arrays and plain numbers. Convert units expli
 | SoFT detection threshold | Same units as the source image, e.g. G for a calibrated magnetogram |
 | SoFT minimum feature size | Number of pixels |
 | SoFT `dx`, `dt` | km/pixel and seconds/frame if velocities are wanted in km/s |
+| BrightPoints input | `(time, y, x)` intensity cube; `origin=(x0, y0)` records the full-field cutout offset |
+| BrightPoints physical measurements | Increasing exposure times in seconds and a positive scalar or `(dx, dy)` scale in km/pixel; original input intensity units are retained |
 | SoFTg `plate_scale` | km/pixel; not arcsec/pixel |
 | SoFTg lane-width parameters | km; converted internally using `plate_scale` |
 
@@ -37,3 +39,7 @@ SoFT reads array values; it does not calculate physical scales from WCS. SoFTg's
 Keep the package version, upstream pins, Python/dependency versions, input calibration and selection, wavelength references, pixel scale, cadence, thresholds, window settings, and quality masks. For ML results, retain training/validation splits, preprocessing, architecture, checkpoint identity, and inference thresholds as well.
 
 Continue to the [module guides](../modules/index.md) for the meaning of individual outputs.
+
+## Boundaries and geometric eigenfunctions
+
+Pore images use `(time, y, x)` and polygons use `(n, 2)` with `(x, y)` pixel-centre coordinates. PoreBoundary mask areas count pixels; polygon metrics use the measured subpixel contour. ConvexHull metric `spacing=(sx, sy)` scales lengths and areas explicitly. Eigenfunctions use one common square-cell coordinate grid; eigenvalues have inverse-coordinate units squared, and geometric frequencies have inverse-coordinate units. They are not observed temporal frequencies. No spatial calibration, WCS conversion, modal pairing or MHD dispersion relation is inferred.

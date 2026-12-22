@@ -1,7 +1,13 @@
+# Developed by: WaLSA Team - Shahin Jafarzadeh et al.
+# Part of WaLSAlib: https://github.com/WaLSAteam/WaLSAlib
+# Licence: Apache License, Version 2.0.
+# SPDX-License-Identifier: Apache-2.0
+# https://www.apache.org/licenses/LICENSE-2.0
+
 site_name: WaLSAlib
 site_url: https://lib.WaLSA.tools/
 site_description: Python routines for spectral line fitting, solar feature tracking,
-  and granule segmentation — the WaLSA Library of Auxiliary Routines.
+  granule segmentation and boundary geometry — the WaLSA Library of Auxiliary Routines.
 site_author: WaLSA Team
 repo_name: WaLSAlib
 repo_url: https://github.com/WaLSAteam/WaLSAlib
@@ -25,7 +31,6 @@ theme:
   search_index_only: true
   language: en
   features:
-  - navigation.sections
   - navigation.tabs
   - navigation.top
   - search.highlight
@@ -33,7 +38,6 @@ theme:
   - toc.integrate
   - navigation.indexes
   - content.code.annotate
-  - navigation.expand
   palette:
     scheme: default
     primary: deep-orange
@@ -50,6 +54,7 @@ nav:
 - Getting started:
   - Introduction: getting-started/introduction.md
   - Installation: getting-started/installation.md
+  - Interactive calling guide: getting-started/interactive-guide.md
   - Data and units: getting-started/data-and-units.md
   - Troubleshooting: getting-started/troubleshooting.md
 - Modules:
@@ -67,6 +72,12 @@ nav:
     - Overview: modules/softg/index.md
     - Classical segmentation: modules/softg/segmentation.md
     - Training and prediction: modules/softg/machine-learning.md
+  - BrightPoints:
+    - Overview and parameter guide: modules/brightpoints/index.md
+  - PoreBoundary: pore_boundary.md
+  - ConvexHull:
+    - Geometry and modal comparisons: convex_hull.md
+    - Python eigenfunctions: eigenfunctions.md
   - Examples:
     - Overview: examples/index.md
     - Worked examples — Frontiers:
@@ -78,11 +89,18 @@ nav:
       - Wave diagnostics: examples/linefit-wave-diagnostics.md
       - Supplementary residual series: examples/linefit-residuals.md
     - SoFT basic usage: examples/soft.md
+    - Sᴜɴʀɪꜱᴇ I bright-point tracking: examples/brightpoints-observation.md
+    - BrightPoints synthetic bright-point recovery: examples/brightpoints-injection.md
+    - Pore boundaries and eigenfunctions: examples/pore-boundaries.md
   - Under the Hood:
     - Main routines: reference/index.md
     - LineFit: reference/linefit.md
     - SoFT: reference/soft.md
     - SoFTg: reference/softg.md
+    - BrightPoints: reference/brightpoints.md
+    - PoreBoundary: reference/poreboundary.md
+    - ConvexHull: reference/convexhull.md
+    - Python eigenfunctions: reference/eigenfunctions.md
 - About:
   - Contribution: about/contributing.md
   - Development: about/development.md

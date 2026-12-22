@@ -1,3 +1,11 @@
+# Developed by: WaLSA Team - Shahin Jafarzadeh et al.
+# Part of WaLSAlib: https://github.com/WaLSAteam/WaLSAlib
+# Licence: Apache License, Version 2.0.
+# SPDX-License-Identifier: Apache-2.0
+# https://www.apache.org/licenses/LICENSE-2.0
+# Methods under test: Berretti et al. (2025), A&A; doi:10.1051/0004-6361/202452665.
+# Berretti et al. (2026); https://github.com/mib-unitn/SoFTg.
+
 """Installed public API and small, deterministic scientific contract checks."""
 import importlib.util
 import itertools
@@ -21,7 +29,7 @@ def test_public_imports_and_legacy_alias():
     assert callable(SoFTg.segment_solar_granules)
 
 
-@pytest.mark.parametrize("canonical", ["LineFit", "SoFT", "SoFTg"])
+@pytest.mark.parametrize("canonical", ["LineFit", "SoFT", "SoFTg", "BrightPoints"])
 def test_all_public_name_capitalizations(canonical):
     import WaLSAlib
     expected = getattr(WaLSAlib, canonical)
@@ -34,7 +42,7 @@ def test_all_public_name_capitalizations(canonical):
 
 
 @pytest.mark.parametrize("spelling, canonical", [
-    ("lInEfIt", "LineFit"), ("sOfT", "SoFT"), ("sOfTg", "SoFTg"),
+    ("lInEfIt", "LineFit"), ("sOfT", "SoFT"), ("sOfTg", "SoFTg"), ("bRiGhTpOiNtS", "BrightPoints"),
 ])
 def test_mixed_case_first_import_is_lazy(spelling, canonical):
     code = f"""

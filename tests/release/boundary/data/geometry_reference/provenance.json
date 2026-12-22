@@ -1,0 +1,18 @@
+{
+  "data_origin": "Deterministic synthetic inputs and independent numerical reference values for geometry, intensity thresholds, and modal comparisons.",
+  "reference_source": "Geometry routines by Timothy J. Duckenfield (Duckenfield et al., 2027, in prep.).",
+  "reference_date": "2026-10-15",
+  "outputs_sha256": {
+    "dense.txt": "53e4fcc62132c9b7fe3ebc147bdd4308fbe1c436b51bcc2e7184600075a91245",
+    "geometry.txt": "1414f231951472b1149c36162e97f79f27c1d117c58580d423d15d5f48b42316",
+    "intensities.txt": "d6e11e18e613ba98c8df566d17199ee22f3b1a90a24c1690009154823687dfe8",
+    "mac_finite.txt": "6921528f9910f9aa5bcb4bc1acc399c8f70b8c3a3be085a5fa02c8321e7c467f",
+    "mac_nan.txt": "0aeb6f78cb0c9ef846bc0e84abe0b331b7d7841b710ac13a2d005a36421842d0",
+    "modes_finite.txt": "58eb82e0ecf0d1e05f85719039888845ea69d8ea6102a9e44c4d0cd2478d999c",
+    "modes_nan.txt": "44a96222791aa7711b8a1a61f93eda3598979c59c356d825db250f9187951023",
+    "polygon.txt": "76d18bc2ee0300bf503a70afd502580467cbf0ca73c841c5d6641ff021533540",
+    "radial.txt": "bda3905ab0f08e6614af604d0352d2fb3d9eb164dd72963be3bc07641ebf14f1",
+    "thresholds.txt": "11c8a344631d3552ccd4a6d056f278393c6d7a0436b36f13003f508f37c2e9ae"
+  },
+  "orientation": "MAC rows are original modes and columns are comparison modes. Spatial samples are ordered by y, then x, then mode; input columns are real(u), imaginary(u), real(v), imaginary(v)."
+}

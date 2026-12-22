@@ -72,3 +72,33 @@ Use the repository's `requirements-docs.txt` in a dedicated environment and run 
 ## Reporting a problem
 
 Open a [GitHub issue](https://github.com/WaLSAteam/WaLSAlib/issues) with your version, operating system, installation method, full traceback, parameters, and a small reproducible example. Include expected units and shapes. For observational problems, explain how the input was calibrated and sampled.
+
+## A notebook cannot import a local module
+
+The notebook kernel and the terminal can use different Python environments. To install from a source checkout, activate your chosen environment and run from the repository root:
+
+```bash
+pip install . ipykernel
+```
+
+In VS Code, choose **Select Kernel → Python Environments** and select that environment. Restart the notebook kernel before rerunning its cells. Check the interpreter and package location in a temporary cell:
+
+```python
+import sys
+import WaLSAlib
+print(sys.executable)
+print(WaLSAlib.__file__)
+```
+
+The interpreter and package paths should both belong to the chosen environment. Repeat the local installation after editing Python source files.
+
+## Documentation reports missing notebook figures
+
+The example pages use figures saved inside their notebooks. A failed or partial run can remove those outputs. Select the correct kernel, restart it, run all cells in order and save the notebook. Then, from the repository root, run:
+
+```bash
+python docs/hooks/prepare_examples.py
+python -m mkdocs build --strict
+```
+
+If you intentionally change the number of figures, update the example page’s image links and figure manifest together.

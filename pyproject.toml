@@ -1,11 +1,17 @@
+# Developed by: WaLSA Team - Shahin Jafarzadeh et al.
+# Part of WaLSAlib: https://github.com/WaLSAteam/WaLSAlib
+# Licence: Apache License, Version 2.0.
+# SPDX-License-Identifier: Apache-2.0
+# https://www.apache.org/licenses/LICENSE-2.0
+
 [build-system]
 requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "WaLSAlib"
-version = "1.1.1"
-description = "WaLSA auxiliary routines for spectroscopy and solar feature tracking."
+version = "2.0.0"
+description = "WaLSA auxiliary routines for spectroscopy, solar feature tracking and boundary geometry."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0 AND GPL-3.0-only"
@@ -23,17 +29,21 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Astronomy",
 ]
 dependencies = [
-  "numpy>=1.23", "scipy>=1.10", "astropy>=5", "matplotlib>=3.6",
-  "pandas>=1.5", "scikit-image>=0.21,<0.28", "pathos>=0.3", "fastprogress>=1.0", "tqdm>=4.64",
+  "numpy>=1.24", "scipy>=1.10", "contourpy>=1.0", "astropy>=5", "matplotlib>=3.6",
+  "pillow>=9", "pandas>=2", "scikit-image>=0.25,<0.28", "pathos>=0.3", "fastprogress>=1.0", "tqdm>=4.64",
 ]
 
 [project.optional-dependencies]
+guide = ["ipywidgets>=8"]
 soft-extras = ["sunpy[net,map]>=5", "EMD-signal>=1.6", "ipython>=8"]
 softg = ["torch>=2.6", "torchvision>=0.21", "lightning>=2.5", "opencv-python-headless>=4.8", "pillow>=9", "tensorboard>=2.12"]
 softg-gui = ["PyQt5>=5.15", "opencv-python-headless>=4.8", "torch>=2.6"]
 walsatools = ["WaLSAtools"]
 test = ["pytest>=8"]
 build = ["build>=1.2", "twine>=6", "setuptools>=77", "wheel", "tomli>=2; python_version < '3.11'"]
+
+[project.scripts]
+WaLSAlib-guide = "WaLSAlib._guide:main"
 
 [project.urls]
 Homepage = "https://WaLSA.team/"
@@ -46,7 +56,7 @@ package-dir = {"" = ".", "WaLSAlib" = "src/WaLSAlib"}
 py-modules = []
 include-package-data = false
 # Public distribution packages.
-packages = ["WaLSAlib", "WaLSAlib.linefit", "WaLSAlib._vendor", "WaLSAlib._vendor.soft", "WaLSAlib._vendor.softg"]
+packages = ["WaLSAlib", "WaLSAlib.linefit", "WaLSAlib.brightpoints", "WaLSAlib._vendor", "WaLSAlib._vendor.soft", "WaLSAlib._vendor.softg"]
 
 [tool.setuptools.exclude-package-data]
 "*" = ["__pycache__/*", "*.pyc"]

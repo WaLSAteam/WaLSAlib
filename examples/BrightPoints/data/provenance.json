@@ -1,0 +1,33 @@
+{
+  "observatory": "Sunrise I",
+  "date": "2009-06-09",
+  "sequence_utc": [
+    "01:32:06",
+    "01:58:43"
+  ],
+  "x_slice": [
+    450,
+    551
+  ],
+  "y_slice": [
+    1200,
+    1301
+  ],
+  "extension_source_cubes": {
+    "CONTINUUM": "SunriseI_IMaX_525nm_continuum_cube_09062009_0100.fits",
+    "LINE_CORE": "SunriseI_IMaX_525nm_lineCore_cube_09062009_0100.fits",
+    "CA_II_H": "SunriseI_SuFI_397nm_cube_09062009_0100.fits"
+  },
+  "source_sha256": {
+    "SunriseI_IMaX_525nm_continuum_cube_09062009_0100.fits": "5c2b6648ea7c32914efce8ad9192fcf7b03de78c6bff89444728ff292350575e",
+    "SunriseI_IMaX_525nm_lineCore_cube_09062009_0100.fits": "d57a71dd5807128485d515cdb569803f1672f92d6dd47444f8cca2a4782a3022",
+    "SunriseI_SuFI_397nm_cube_09062009_0100.fits": "6046535d90ca1d5b22ca09101865ab1306e84df906639ce53be2dc24fa3fc271"
+  },
+  "sample_sha256": "85ff3e233658da83b00dccfa0d86e476a905768413d4cdf367298411de1a6cdb",
+  "source_frames_zero_based_inclusive": [
+    32,
+    42
+  ],
+  "nominal_cadence_s": 33.270833333333336,
+  "adopted_km_per_pixel": 14.5
+}

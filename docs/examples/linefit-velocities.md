@@ -10,7 +10,7 @@ Compare velocity sequences recovered by the line-centre estimators.
 
 ## Running this example
 
-Follow the [environment and input setup](frontiers.md), then run this notebook from `examples/LineFit_Frontiers/`. Review its configuration and output paths first.
+Follow the [environment and input setup](frontiers.md), then open this notebook in VS Code, JupyterLab or another notebook editor and run it from `examples/LineFit_Frontiers/`. Review its configuration and output paths first.
 
 ??? note "Notebook notices"
 
@@ -22,4 +22,4 @@ Follow the [environment and input setup](frontiers.md), then run this notebook f
 
     {{ notebook:Figure4.ipynb }}
 
-[Notebook: `Figure4.ipynb`](https://github.com/WaLSAteam/WaLSAlib/blob/main/examples/LineFit_Frontiers/Figure4.ipynb) · [Download Python source](source/linefit-velocities.py)
+[Notebook: `Figure4.ipynb`](https://github.com/WaLSAteam/WaLSAlib/blob/main/examples/LineFit_Frontiers/Figure4.ipynb) · [Download notebook](source/linefit-velocities.ipynb)

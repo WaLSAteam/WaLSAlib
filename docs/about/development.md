@@ -8,10 +8,17 @@ The repository is organised around a Python package, reproducible examples, and 
 WaLSAlib/
 ├── src/WaLSAlib/                   # Public interfaces and native routines
 │   ├── linefit/                    # LineFit implementation
+│   ├── brightpoints/               # Compact-feature measurements
+│   ├── ConvexHull.py, PoreBoundary.py # Geometry and segmentation namespaces
+│   ├── WaLSA_ConvexHull.py          # Threshold boundaries and convex geometry
+│   ├── WaLSA_PoreBoundary.py        # Active contours and sequence quality checks
+│   ├── WaLSA_Eigenfunctions.py      # Sparse Dirichlet domain solver
 │   ├── SoFT.py, SoFTg.py           # Public component namespaces
 │   └── _vendor/                    # Generated bundled runtime sources
 ├── vendor/                        # Pinned upstream source snapshots and licences
 ├── examples/LineFit_Frontiers/     # Publication notebooks, testbed, and products
+├── examples/BrightPoints/          # Sᴜɴʀɪꜱᴇ tracking and synthetic bright-point recovery
+├── examples/ConvexHull_SolarPore/   # Pore boundaries and eigenfunction references
 ├── docs/                          # Markdown pages, theme, and example extracts
 ├── tests/release/                  # Interface, numerical, and distribution checks
 ├── tools/                         # Source-sync and release validation tools

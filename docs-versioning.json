@@ -1,0 +1,10 @@
+{
+  "project": "WaLSAlib",
+  "site_url": "https://lib.WaLSA.tools/",
+  "version_file": "pyproject.toml",
+  "first_version": "1.1.1",
+  "documentation_revisions": {
+    "v1.1.1": "8de2f5ff372fd853a8472abfe63d09fce6007537"
+  },
+  "strict": true
+}

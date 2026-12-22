@@ -1,3 +1,11 @@
+/*
+ * Developed by: WaLSA Team - Shahin Jafarzadeh et al.
+ * Part of WaLSAlib: https://github.com/WaLSAteam/WaLSAlib
+ * Licence: Apache License, Version 2.0.
+ * SPDX-License-Identifier: Apache-2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
 /* Loaded only by the homepage template. Documentation pages retain the
    shared WaLSA header, footer, and content styles. */
 body {
@@ -55,10 +63,10 @@ body {
 .wl-library { width:100%; max-width:26rem; justify-self:end; }
 .wl-library-label { margin:0 0 .25rem!important; color:var(--wl-home-blue); font-size:.65rem; font-weight:700; letter-spacing:.12em; }
 .wl-library h2 { margin:0 0 1rem; font-size:1.35rem; font-weight:300; color:#161b22; }
-.wl-module-stack { display:grid; gap:.7rem; }
+.wl-module-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr; gap:.7rem; }
 .wl-module-card {
   display:block;
-  padding:.8rem 1rem;
+  padding:.7rem .8rem;
   border:1px solid #202b36;
   border-radius:.375rem;
   background:transparent;
@@ -93,3 +101,7 @@ body[data-md-color-primary] {
   color:#161b22!important;
 }
 .md-nav--primary .md-nav__title .md-logo { color:#161b22; }
+
+@media screen and (max-width:29.9375em) {
+  .wl-module-grid { grid-template-columns:1fr; grid-auto-rows:auto; }
+}

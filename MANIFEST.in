@@ -1,3 +1,9 @@
+# Developed by: WaLSA Team - Shahin Jafarzadeh et al.
+# Part of WaLSAlib: https://github.com/WaLSAteam/WaLSAlib
+# Licence: Apache License, Version 2.0.
+# SPDX-License-Identifier: Apache-2.0
+# https://www.apache.org/licenses/LICENSE-2.0
+
 include README.md LICENSE THIRD_PARTY_NOTICES.md pyproject.toml
 include CONTRIBUTING.md CHANGELOG.md build_support.py
 recursive-include vendor *.py *.md *.json LICENSE requirements.txt
@@ -6,12 +12,40 @@ include tests/release/test_public_api.py tests/release/test_release_policy.py te
 include docs/release.md docs/upstream.md
 prune src
 include src/WaLSAlib/__init__.py src/WaLSAlib/SoFT.py src/WaLSAlib/SoFTg.py
+include src/WaLSAlib/_guide.py src/WaLSAlib/_guide_source.py src/WaLSAlib/_guide_catalogue.py
+include tests/release/test_guide.py
 include src/WaLSAlib/linefit/__init__.py src/WaLSAlib/linefit/WaLSA_LineFit.py
 include src/WaLSAlib/_vendor/__init__.py
 recursive-include src/WaLSAlib/_vendor/soft *.py
 recursive-include src/WaLSAlib/_vendor/softg *.py
+include src/WaLSAlib/brightpoints/__init__.py src/WaLSAlib/brightpoints/api.py src/WaLSAlib/brightpoints/association.py src/WaLSAlib/brightpoints/detection.py src/WaLSAlib/brightpoints/diagnostics.py src/WaLSAlib/brightpoints/evaluation.py src/WaLSAlib/brightpoints/filtering.py src/WaLSAlib/brightpoints/io.py src/WaLSAlib/brightpoints/linking.py src/WaLSAlib/brightpoints/properties.py src/WaLSAlib/brightpoints/quality.py src/WaLSAlib/brightpoints/validation.py
+include tests/release/brightpoints/__init__.py tests/release/brightpoints/fixtures.py tests/release/brightpoints/test_api.py tests/release/brightpoints/test_diagnostics.py tests/release/brightpoints/test_empty.py tests/release/brightpoints/test_encounters.py tests/release/brightpoints/test_photometry.py tests/release/brightpoints/test_sunrise.py
+include src/WaLSAlib/brightpoints/temporal.py
+include tests/release/brightpoints/test_integration.py tests/release/brightpoints/test_temporal.py
 prune examples
 prune build
 prune dist
 prune .github
 global-exclude *.py[cod] .DS_Store
+
+include src/WaLSAlib/ConvexHull.py src/WaLSAlib/PoreBoundary.py src/WaLSAlib/WaLSA_ConvexHull.py src/WaLSAlib/WaLSA_PoreBoundary.py src/WaLSAlib/WaLSA_Eigenfunctions.py src/WaLSAlib/_pore_temporal.py
+include tests/release/boundary/test_boundary_api.py
+include tests/release/boundary/test_convex_hull.py
+include tests/release/boundary/test_geometry_reference.py
+include tests/release/boundary/test_eigenfunctions.py
+include tests/release/boundary/test_eigenfunctions_reference.py
+include tests/release/boundary/test_irregular_synthetic_example.py
+include tests/release/boundary/test_pore_boundary.py
+include tests/release/boundary/test_pore_boundary_observed.py
+include tests/release/boundary/data/geometry_reference/README.md
+include tests/release/boundary/data/geometry_reference/dense.txt
+include tests/release/boundary/data/geometry_reference/geometry.txt
+include tests/release/boundary/data/geometry_reference/intensities.txt
+include tests/release/boundary/data/geometry_reference/mac_finite.txt
+include tests/release/boundary/data/geometry_reference/mac_nan.txt
+include tests/release/boundary/data/geometry_reference/modes_finite.txt
+include tests/release/boundary/data/geometry_reference/modes_nan.txt
+include tests/release/boundary/data/geometry_reference/polygon.txt
+include tests/release/boundary/data/geometry_reference/provenance.json
+include tests/release/boundary/data/geometry_reference/radial.txt
+include tests/release/boundary/data/geometry_reference/thresholds.txt

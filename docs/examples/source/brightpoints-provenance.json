@@ -1,0 +1,29 @@
+{
+  "Sunrise_I_tracking.ipynb": {
+    "notebook_sha256": "f5459da9d544eeb3b3a25a5b8abdfc171338fe60057125f1d03493c3eadc41fc",
+    "source": "brightpoints-sunrise-i.ipynb",
+    "source_sha256": "f5459da9d544eeb3b3a25a5b8abdfc171338fe60057125f1d03493c3eadc41fc",
+    "images": {
+      "brightpoints-sunrise-i-1.png": "1960c031e489d3812ebdec9e776987e8eb1c24da2148d49e4c20ea4a48b10b09",
+      "brightpoints-sunrise-i-2.png": "1af0a8da0b88a9786e68aae3e41659baeee32990478335c3c632ef34e314a774"
+    },
+    "data_sha256": {
+      "examples/BrightPoints/data/ACKNOWLEDGEMENT.md": "45b94dbda581583ebbe5f884805503f4a198a5e949a4f58cdeed806348b063e7",
+      "examples/BrightPoints/data/provenance.json": "297a8c79f317a8cd409a130edf5044b093690e0c52d7ac7b8ab3ba9d2a2a31ce",
+      "examples/BrightPoints/data/sunrise_i_frames32_42.fits.gz": "85ff3e233658da83b00dccfa0d86e476a905768413d4cdf367298411de1a6cdb"
+    }
+  },
+  "Synthetic_bright_point_recovery.ipynb": {
+    "notebook_sha256": "4a19d951fbf622ce4ff8a6511c1142a40a4a3a1ce7a705a67063000110853107",
+    "source": "brightpoints-recovery.ipynb",
+    "source_sha256": "4a19d951fbf622ce4ff8a6511c1142a40a4a3a1ce7a705a67063000110853107",
+    "images": {
+      "brightpoints-recovery-1.png": "5160d8f29459ce8cf39d892b98f4520705af4f0a6d16465521d09abbea299d8a"
+    },
+    "data_sha256": {
+      "examples/BrightPoints/data/ACKNOWLEDGEMENT.md": "45b94dbda581583ebbe5f884805503f4a198a5e949a4f58cdeed806348b063e7",
+      "examples/BrightPoints/data/provenance.json": "297a8c79f317a8cd409a130edf5044b093690e0c52d7ac7b8ab3ba9d2a2a31ce",
+      "examples/BrightPoints/data/sunrise_i_frames32_42.fits.gz": "85ff3e233658da83b00dccfa0d86e476a905768413d4cdf367298411de1a6cdb"
+    }
+  }
+}

@@ -10,7 +10,7 @@ Compare recovered velocities with the known input velocities by plotting their d
 
 ## Running this example
 
-Follow the [environment and input setup](frontiers.md), then run this notebook from `examples/LineFit_Frontiers/`. Review its configuration and output paths first.
+Follow the [environment and input setup](frontiers.md), then open this notebook in VS Code, JupyterLab or another notebook editor and run it from `examples/LineFit_Frontiers/`. Review its configuration and output paths first.
 
 ??? note "Notebook notices"
 
@@ -22,4 +22,4 @@ Follow the [environment and input setup](frontiers.md), then run this notebook f
 
     {{ notebook:Figures_S1.ipynb }}
 
-[Notebook: `Figures_S1.ipynb`](https://github.com/WaLSAteam/WaLSAlib/blob/main/examples/LineFit_Frontiers/Figures_S1.ipynb) · [Download Python source](source/linefit-residuals.py)
+[Notebook: `Figures_S1.ipynb`](https://github.com/WaLSAteam/WaLSAlib/blob/main/examples/LineFit_Frontiers/Figures_S1.ipynb) · [Download notebook](source/linefit-residuals.ipynb)
