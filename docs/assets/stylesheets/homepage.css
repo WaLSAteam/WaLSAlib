@@ -34,7 +34,23 @@ body {
 .md-search__input:hover,.md-search__input:focus { background:transparent; }
 .md-nav--primary .md-nav__title { background:#fff; color:#161b22; }
 .md-nav--primary .md-nav__source { background:#f0f3f6; color:#161b22; }
-.tx-container.wl-home { background:#fff; }
+/* WaLSAtools wave geometry with a pale blue background. */
+.tx-container.wl-home {
+  --wl-home-wave: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 1123 258'%3E%3Cpath d='M1124,2c0,0 0,256 0,256l-1125,0l0,-48c0,0 16,5 55,5c116,0 197,-92 325,-92c121,0 114,46 254,46c140,0 214,-167 572,-166Z' fill='white'/%3E%3Cpath d='M-1,210c0,0 16,5 55,5c116,0 197,-92 325,-92c121,0 114,46 254,46c140,0 214,-167 572,-166' fill='none' stroke='%231c4269' stroke-opacity='.20' stroke-width='1.1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  background-color:#fff;
+  background-image:var(--wl-home-wave),linear-gradient(to bottom,#fff,#edf4fa);
+  background-size:100% auto,100% 100%;
+  background-position:center bottom,center top;
+  background-repeat:no-repeat;
+}
+/* The WaLSAtools desktop hero spans 22.63rem + 14vw; the wave
+   has a height of 258/1123 of the viewport width. */
+@media screen and (min-width:60em) {
+  .tx-container.wl-home {
+    background-image:var(--wl-home-wave),linear-gradient(to bottom,#fff 0,#edf4fa calc(22.63rem + 14vw),#fff calc(22.63rem + 14vw));
+    background-position:center top calc(22.63rem - 8.974vw),center top;
+  }
+}
 .tx-hero.wl-home-grid {
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
@@ -69,7 +85,7 @@ body {
   padding:.7rem .8rem;
   border:1px solid #202b36;
   border-radius:.375rem;
-  background:transparent;
+  background:#fff;
   color:#161b22!important;
   transition:border-color .15s;
 }
